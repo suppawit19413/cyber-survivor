@@ -2295,7 +2295,8 @@
       e.isMajor = true;
       e.bossKind = kind;
       e.r = 36 + tier * 1.5;
-      e.hp = (1900 + tier * 1450) * mult;
+      const tierScale = tier >= 3 ? (2.2 + (tier - 2) * 0.9) : 1.15;
+      e.hp = (2200 + tier * 1800) * tierScale * mult;
       e.speed = kind === 'phantom' ? 105 : (kind === 'juggernaut' ? 58 : 76);
       e.dmg = 26 + tier * 3;
       e.kbResist = 0.98;
@@ -2315,7 +2316,7 @@
       e.isArchitect = true;
       e.bossKind = 'architect';
       e.r = 46;
-      e.hp = 16000 * mult;
+      e.hp = 68000 * mult;
       e.speed = 70;
       e.dmg = 38;
       e.kbResist = 1.0;
@@ -2527,15 +2528,39 @@
     }
   }
 
+  function hasRealUpgradesLeft() {
+    const wKeys = Object.keys(run.weapons);
+    const pKeys = Object.keys(run.passives);
+    if (wKeys.length < MAX_WEAPONS || pKeys.length < MAX_PASSIVES) return true;
+    for (const wid of wKeys) {
+      const w = run.weapons[wid];
+      const def = WEAPONS[wid];
+      if (w.level < 5) return true;
+      if (!w.evolved && (run.passives[def.evoPassive] || 0) >= 1) return true;
+    }
+    for (const pid of pKeys) {
+      if ((run.passives[pid] || 0) < PASSIVES[pid].max) return true;
+    }
+    return false;
+  }
+
   function gainXP(amount) {
     run.xp += Math.round(amount * (run.player.xpMult || 1));
     if (run.xp >= run.xpNext) {
       run.xp -= run.xpNext;
       run.level++;
       run.xpNext = Math.round(18 + run.level * 11 + Math.pow(run.level, 1.32) * 3);
-      run.player.hp = Math.min(run.player.maxHP, run.player.hp + run.player.maxHP * 0.10);
-      sound.playLevelUp();
-      openLevelUpModal(false);
+      run.player.hp = Math.min(run.player.maxHP, run.player.hp + run.player.maxHP * 0.12);
+      if (!hasRealUpgradesLeft()) {
+        // Auto-apply Limit Break bonus so late-game flow isn't interrupted by 100+ maxed modals
+        run.credits += 30;
+        run.player.dmgMult += 0.015;
+        spawnFloatText(run.player.x, run.player.y - 26, `LV ${run.level} +30◈`, '#ffd000', true);
+        sound.playXP();
+      } else {
+        sound.playLevelUp();
+        openLevelUpModal(false);
+      }
     }
   }
 
@@ -2577,9 +2602,9 @@
           const baseAng = Math.atan2(target.y - p.y, target.x - p.x);
           const count = wb.evolved ? 5 : cfg.count;
           const spread = wb.evolved ? 0.095 : 0.125;
-          const dmg = wb.evolved ? 68 : cfg.dmg;
-          const speed = wb.evolved ? 1080 : cfg.speed;
-          const pierce = wb.evolved ? 6 : cfg.pierce;
+          const dmg = wb.evolved ? 115 : cfg.dmg;
+          const speed = wb.evolved ? 1120 : cfg.speed;
+          const pierce = wb.evolved ? 10 : cfg.pierce;
 
           for (let i = 0; i < count; i++) {
             const offset = (i - (count - 1) / 2) * spread;
@@ -2652,7 +2677,7 @@
       wt.timer -= dt;
       const cfg = WEAPONS.tesla.levels[wt.level - 1];
       if (wt.timer <= 0) {
-        const primaries = wt.evolved ? 4 : 1;
+        const primaries = wt.evolved ? 3 : 1;
         const usedPrimary = new Set();
         let fired = false;
 
@@ -2664,9 +2689,9 @@
 
           const hitChain = new Set([first]);
           const pts = [{ x: p.x, y: p.y }, { x: first.x, y: first.y }];
-          const dmg = wt.evolved ? 145 : cfg.dmg;
-          const chains = wt.evolved ? 14 : cfg.chains;
-          const range = wt.evolved ? 240 : cfg.range;
+          const dmg = wt.evolved ? 120 : cfg.dmg;
+          const chains = wt.evolved ? 10 : cfg.chains;
+          const range = wt.evolved ? 225 : cfg.range;
 
           first.slowTimer = Math.max(first.slowTimer, 0.55);
           damageEnemy(first, dmg, 'tesla');
@@ -2708,7 +2733,7 @@
         }
 
         if (fired) {
-          wt.timer = (wt.evolved ? 0.55 : cfg.cd) * p.cdMult;
+          wt.timer = (wt.evolved ? 0.78 : cfg.cd) * p.cdMult;
           sound.playZap();
         } else {
           wt.timer = 0.10;
@@ -2757,10 +2782,10 @@
       if (wm.timer <= 0) {
         const target = findNearestEnemy(p.x, p.y, 650);
         if (target) {
-          wm.timer = (wm.evolved ? 0.65 : cfg.cd) * p.cdMult;
+          wm.timer = (wm.evolved ? 0.60 : cfg.cd) * p.cdMult;
           const count = wm.evolved ? 12 : cfg.count;
-          const dmg = wm.evolved ? 130 : cfg.dmg;
-          const splash = (wm.evolved ? 135 : cfg.splash) * p.areaMult;
+          const dmg = wm.evolved ? 165 : cfg.dmg;
+          const splash = (wm.evolved ? 145 : cfg.splash) * p.areaMult;
           const spd = wm.evolved ? 640 : cfg.speed;
           for (let i = 0; i < count; i++) {
             const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
@@ -2787,10 +2812,10 @@
       wl.timer -= dt;
       const cfg = WEAPONS.laser.levels[wl.level - 1];
       if (wl.timer <= 0) {
-        const dur = wl.evolved ? 2.2 : cfg.dur;
-        wl.timer = (wl.evolved ? 1.8 : cfg.cd) * p.cdMult;
+        const dur = wl.evolved ? 2.4 : cfg.dur;
+        wl.timer = (wl.evolved ? 1.75 : cfg.cd) * p.cdMult;
         const beams = wl.evolved ? 6 : cfg.beams;
-        const dmg = wl.evolved ? 105 : cfg.dmg;
+        const dmg = wl.evolved ? 210 : cfg.dmg;
         const len = (wl.evolved ? 560 : cfg.len) * p.areaMult;
         const baseAng = Math.random() * Math.PI * 2;
         run.lasers.push({
@@ -2818,7 +2843,7 @@
         const baseAng = target ? Math.atan2(target.y - p.y, target.x - p.x) : p.angle;
         wg.timer = (wg.evolved ? 0.68 : cfg.cd) * p.cdMult;
         const count = wg.evolved ? 8 : cfg.count;
-        const dmg = wg.evolved ? 150 : cfg.dmg;
+        const dmg = wg.evolved ? 190 : cfg.dmg;
         const range = (wg.evolved ? 460 : cfg.range) * p.areaMult;
         for (let i = 0; i < count; i++) {
           const offset = count === 1 ? 0 : (i - (count - 1) / 2) * (wg.evolved ? (Math.PI * 2 / count) : 0.28);
@@ -3027,14 +3052,14 @@
 
           // Hyper-Gatling Railgun explosive sparks
           if (b.evolved) {
-            const splash = grid.query(b.x, b.y, 85, []);
+            const splash = grid.query(b.x, b.y, 115, []);
             for (let k = 0; k < splash.length; k++) {
               const se = splash[k];
               if (se === e || se.hp <= 0) continue;
               const sdx = se.x - b.x;
               const sdy = se.y - b.y;
-              if (sdx * sdx + sdy * sdy <= 85 * 85) {
-                damageEnemy(se, b.dmg * 0.65, 'blaster');
+              if (sdx * sdx + sdy * sdy <= 115 * 115) {
+                damageEnemy(se, b.dmg * 0.85, 'blaster');
               }
             }
           }
@@ -3102,7 +3127,7 @@
       l.angle += l.rotSpeed * dt;
       l.tickTimer -= dt;
       if (l.tickTimer <= 0) {
-        l.tickTimer = 0.12;
+        l.tickTimer = l.evolved ? 0.07 : 0.11;
         const hitThisTick = new Set();
         for (let b = 0; b < l.beams; b++) {
           const a = l.angle + (Math.PI * 2 * b) / l.beams;
@@ -3117,7 +3142,7 @@
             const proj = ex * cosA + ey * sinA;
             if (proj < 0 || proj > l.len) continue;
             const perp = Math.abs(-ex * sinA + ey * cosA);
-            if (perp <= e.r + (l.evolved ? 14 : 9)) {
+            if (perp <= e.r + (l.evolved ? 20 : 12)) {
               hitThisTick.add(e);
               damageEnemy(e, l.dmg, 'laser');
             }

@@ -28,7 +28,8 @@ Built as a **100% self-contained single-file HTML5 game** (`index.html`) — zer
   - **Mobile (One-Handed Portrait):** Floating dynamic virtual joystick spawns wherever your thumb touches (`55px` radius, `10%` deadzone).
   - **PC (Mouse / Trackball):** Left-click and drag anywhere for comfortable one-handed play.
   - **PC (Keyboard):** `W/A/S/D` or `Arrow Keys` to move, `Esc`/`P` to pause, `1`/`2`/`3` to pick upgrades, `Space`/`Enter` to confirm menus.
-- **⚔️ 4 Weapons + Evolutions & 6 Passive Modules:** Max 4 weapon slots and 4 passive slots. Upgrade weapons to Lv. 5 and pair with their synergy passive to unlock devastating Evolutions!
+- **⚔️ 8 Weapons + Evolutions & 8 Passive Modules (6+6 Slots):** Equip up to 6 weapons and 6 passives simultaneously (*Pulse Blaster*, *Orbital Sawblades*, *Arc Tesla Coil*, *Nova Shockwave*, *Swarm Missiles*, *Prism Laser*, *Cryo Glaive*, *Plasma Mines*). Upgrade to Lv. 5 + pair with their synergy passive to unlock devastating Evolutions, plus automatic Limit-Break scaling once maxed!
+- **⏩ 10 MIN / 30 MIN Modes & `1x / 2x / 3x` Speed Toggle:** Choose between a fast 10-minute rush or the full 30-minute marathon (18 Bosses) with real-time game speed control.
 - **👾 30-Minute Survival Protocol (18 Bosses) + Endless Overdrive:** Progressive swarm archetypes (*Swarmer*, *Charger*, *Goliath*, *Splitter*), **12 Elite Wardens** (every 2 minutes) plus **6 Unique Chapter Bosses** every 5 minutes (*Phantom Interceptor*, *Void Juggernaut*, *Solar Overlord*, *Cryo Seraph*, *Omega Hydra*, and the 30:00 final boss **THE ARCHITECT**).
 - **🔊 Procedural Web Audio Engine:** Real-time synthesized laser shots, throttled hit thuds, combo-escalating XP chimes, level-up arpeggios, and boss alerts with persistent mute toggle.
 - **💾 Persistent Meta-Progression:** Earn **Credits** during runs to buy permanent stat upgrades (*Weapon Amp*, *Hull Integrity*, *Ion Thrusters*, *Data Miner*) saved to `localStorage`.
@@ -67,7 +68,8 @@ cd cyber-survivor
   - **มือถือ (เล่นมือเดียว):** จอยสติ๊กลอยแบบไดนามิก แตะและลากตรงไหนของจอก็ได้
   - **คอมพิวเตอร์ (เมาส์ / แทร็กบอล):** กดคลิกซ้ายค้างแล้วลากเพื่อบังคับทิศทางด้วยมือเดียว
   - **คอมพิวเตอร์ (คีย์บอร์ด):** ใช้ `W/A/S/D` หรือปุ่มลูกศรเดิน, `Esc`/`P` หยุดเกม, `1`/`2`/`3` เลือกการ์ดอัปเกรด, `Space`/`Enter` ยืนยันเมนู
-- **⚔️ อาวุธ 4 ชนิดพร้อมร่างวิวัฒนาการ + โมดูลเสริม 6 ชนิด:** อัปเกรดอาวุธถึงเลเวล 5 และมีพาสซีฟคู่กันเพื่อปลดล็อกร่าง **EVOLUTION** สุดทรงพลัง
+- **⚔️ อาวุธ 8 ชนิดพร้อมร่างวิวัฒนาการ + โมดูลเสริม 8 ชนิด (ใส่ได้ 6+6 ช่อง):** รวมอาวุธสุดมันส์ทั้ง *ปืนพัลส์, ใบเลื่อยโคจร, คอยล์เทสลา, คลื่นโนวา, ฝูงมิสไซล์ติดตาม, เลเซอร์ปริซึม, บูมเมอแรงน้ำแข็ง, กับระเบิดพลาสมา* พร้อมระบบ Limit-Break อัตโนมัติเมื่ออัปเต็มทุกช่อง!
+- **⏩ โหมด 10 นาที / 30 นาที + ปุ่มปรับสปีด `1x / 2x / 3x`:** เลือกระดับความยาวเกมได้ตามใจพร้อมเร่งสปีดระหว่างเล่นได้ทันที
 - **👾 โหมดเอาชีวิตรอด 30 นาที (บอส 18 ตัว) + Endless Overdrive:** ศัตรูหลากหลายรูปแบบ (*Swarmer*, *Charger*, *Goliath*, *Splitter*), **บอสผู้คุม 12 ตัว** (เกิดทุก 2 นาที) และ **บอสประจำบทพิเศษ 6 ตัว** ทุก 5 นาที (*จอมสังหารแฟนทอม*, *ยักษ์เกราะสุญญากาศ*, *จอมราชันสุริยะ*, *เทวทูตเยือกแข็ง*, *โอเมก้าไฮดรา* และบอสใหญ่นาทีที่ 30:00 **THE ARCHITECT**) พร้อมโหมด Endless หลังจบเกม!
 - **🔊 ระบบเสียง Web Audio สังเคราะห์สด:** เสียงยิง เสียงปะทะ เสียงเก็บเพชร XP ไล่คีย์ตามคอมโบ เสียงเลเวลอัป และเสียงเตือนบอส พร้อมปุ่มปิด/เปิดเสียง
 - **💾 ระบบอัปเกรดถาวร (Meta-Progression):** สะสม **เครดิต** จากแต่ละรอบเพื่อนำไปอัปเกรดค่าพลังถาวรในร้านค้า บันทึกข้อมูลผ่าน `localStorage`
