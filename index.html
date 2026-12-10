@@ -1957,7 +1957,7 @@
      ========================================================================= */
   function getHpMult(timeSec) {
     const minutes = Math.floor(timeSec / 30) * 0.5;
-    return 1 + (minutes * 0.24) + Math.pow(minutes, 1.38) * 0.055;
+    return 1 + (minutes * 0.30) + Math.pow(minutes, 1.42) * 0.075;
   }
 
   function spawnEnemy(type, x, y, opts = {}) {
@@ -1995,28 +1995,28 @@
 
     if (type === 'swarmer') {
       e.r = 12;
-      e.hp = 25 * mult;
+      e.hp = 34 * mult;
       e.speed = 115 + Math.min(45, run.time * 0.05);
       e.dmg = 9 + Math.floor(run.time / 90);
       e.xpVal = 4;
       e.color = '#ff3366';
     } else if (type === 'mini') {
       e.r = 8.5;
-      e.hp = 16 * mult;
+      e.hp = 22 * mult;
       e.speed = 148;
       e.dmg = 7 + Math.floor(run.time / 120);
       e.xpVal = 3;
       e.color = '#ff77aa';
     } else if (type === 'charger') {
       e.r = 14;
-      e.hp = 52 * mult;
+      e.hp = 72 * mult;
       e.speed = 95;
       e.dmg = 15 + Math.floor(run.time / 80);
       e.xpVal = 9;
       e.color = '#ff9900';
     } else if (type === 'goliath') {
       e.r = 22;
-      e.hp = 180 * mult;
+      e.hp = 245 * mult;
       e.speed = 55;
       e.dmg = 22 + Math.floor(run.time / 60);
       e.kbResist = 0.85;
@@ -2024,7 +2024,7 @@
       e.color = '#a855f7';
     } else if (type === 'splitter') {
       e.r = 17;
-      e.hp = 85 * mult;
+      e.hp = 115 * mult;
       e.speed = 82;
       e.dmg = 14 + Math.floor(run.time / 80);
       e.kbResist = 0.25;
