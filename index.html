@@ -900,13 +900,13 @@
       color: '#00f3ff',
       evoPassive: 'overclock',
       levels: [
-        { count: 1, dmg: 18, cd: 0.66, pierce: 0, speed: 620, desc: 'Fires cyan bolts at nearest enemy within 450px.' },
-        { count: 2, dmg: 24, cd: 0.58, pierce: 0, speed: 640, desc: '2 bolts per volley, +33% damage, faster fire rate.' },
-        { count: 3, dmg: 32, cd: 0.50, pierce: 1, speed: 660, desc: '3-bolt spread, +1 Pierce, higher damage.' },
-        { count: 4, dmg: 42, cd: 0.43, pierce: 1, speed: 680, desc: '4-bolt spread, faster cooldown & stronger bolts.' },
-        { count: 5, dmg: 55, cd: 0.36, pierce: 2, speed: 700, desc: '5-bolt fan, +1 Pierce (2 total), max base power.' }
+        { count: 2, dmg: 24, cd: 0.54, pierce: 1, speed: 680, desc: 'Fires 2 piercing cyan bolts at nearest enemy within 540px.' },
+        { count: 3, dmg: 34, cd: 0.46, pierce: 1, speed: 700, desc: '3-bolt volley, +42% damage, faster fire rate.' },
+        { count: 4, dmg: 46, cd: 0.39, pierce: 2, speed: 730, desc: '4-bolt spread, +1 Pierce (2 total), heavy damage.' },
+        { count: 5, dmg: 62, cd: 0.32, pierce: 2, speed: 760, desc: '5-bolt barrage, rapid cooldown & lethal bolts.' },
+        { count: 7, dmg: 82, cd: 0.26, pierce: 3, speed: 800, desc: '7-bolt fan, 3 Pierce, overwhelming firepower.' }
       ],
-      evoDesc: 'EVOLVE: Ultra-fast piercing rail beams with explosive impact sparks!'
+      evoDesc: 'EVOLVE: 5 ultra-fast piercing rail beams with huge explosive shock sparks!'
     },
     blades: {
       id: 'blades',
@@ -916,13 +916,13 @@
       color: '#ff00aa',
       evoPassive: 'thruster',
       levels: [
-        { count: 2, dmg: 16, radius: 75, speed: 3.1, desc: '2 magenta energy blades orbit you with knockback.' },
-        { count: 3, dmg: 22, radius: 83, speed: 3.5, desc: '+1 Blade (3), wider orbit & faster rotation.' },
-        { count: 4, dmg: 30, radius: 91, speed: 3.9, desc: '+1 Blade (4), +36% damage & wider coverage.' },
-        { count: 5, dmg: 40, radius: 99, speed: 4.3, desc: '+1 Blade (5), higher angular speed & damage.' },
-        { count: 6, dmg: 52, radius: 108, speed: 4.8, desc: '6 lethal blades spinning at peak velocity.' }
+        { count: 3, dmg: 24, radius: 78, speed: 3.6, desc: '3 magenta energy blades orbit you with strong knockback.' },
+        { count: 4, dmg: 34, radius: 87, speed: 4.1, desc: '+1 Blade (4), wider orbit & faster spin.' },
+        { count: 5, dmg: 46, radius: 96, speed: 4.6, desc: '+1 Blade (5), +35% damage & wider shred zone.' },
+        { count: 6, dmg: 62, radius: 105, speed: 5.1, desc: '+1 Blade (6), high-speed defensive blender.' },
+        { count: 8, dmg: 80, radius: 116, speed: 5.7, desc: '8 lethal blades shredding everything nearby.' }
       ],
-      evoDesc: 'EVOLVE: Permanent double-ring of fiery plasma blades that ignite enemies!'
+      evoDesc: 'EVOLVE: 15-blade double plasma vortex that rapidly incinerates enemies!'
     },
     tesla: {
       id: 'tesla',
@@ -932,13 +932,13 @@
       color: '#60a5fa',
       evoPassive: 'magfield',
       levels: [
-        { chains: 2, dmg: 24, cd: 1.70, range: 135, desc: 'Zaps nearest foe, chaining 2x with 0.4s micro-stun.' },
-        { chains: 3, dmg: 32, cd: 1.50, range: 145, desc: 'Chains to 3 foes, +33% damage, faster cooldown.' },
-        { chains: 5, dmg: 42, cd: 1.32, range: 155, desc: 'Chains to 5 foes across wider arc range.' },
-        { chains: 7, dmg: 56, cd: 1.14, range: 165, desc: 'Chains to 7 foes with heavy stun pressure.' },
-        { chains: 9, dmg: 72, cd: 0.96, range: 175, desc: '9-target lightning arcs under 1s cooldown.' }
+        { chains: 3, dmg: 34, cd: 1.35, range: 175, desc: 'Zaps nearest foe, chaining 3x with 0.55s stun-slow.' },
+        { chains: 5, dmg: 48, cd: 1.15, range: 190, desc: 'Chains to 5 foes, +41% damage, faster cooldown.' },
+        { chains: 7, dmg: 66, cd: 0.98, range: 205, desc: 'Chains to 7 foes across wide arc range.' },
+        { chains: 10, dmg: 88, cd: 0.82, range: 215, desc: 'Chains to 10 foes with relentless stun lockdown.' },
+        { chains: 14, dmg: 115, cd: 0.68, range: 225, desc: '14-target lightning storm every 0.68s.' }
       ],
-      evoDesc: 'EVOLVE: Strikes 3 primary targets at once with AoE thunderclaps on final bounce!'
+      evoDesc: 'EVOLVE: Strikes 4 primary targets (14 chains each) with massive AoE thunderclaps!'
     },
     nova: {
       id: 'nova',
@@ -948,13 +948,13 @@
       color: '#ff9900',
       evoPassive: 'plating',
       levels: [
-        { dmg: 28, cd: 3.20, radius: 160, kb: 220, desc: 'Expanding shockwave ring damages & knocks back foes.' },
-        { dmg: 38, cd: 2.80, radius: 185, kb: 260, desc: '+25px radius, stronger knockback & shorter cooldown.' },
-        { dmg: 52, cd: 2.40, radius: 215, kb: 300, desc: 'Massive 215px pulse with +37% damage.' },
-        { dmg: 68, cd: 2.00, radius: 245, kb: 340, desc: 'Rapid 2.0s crowd-control waves.' },
-        { dmg: 88, cd: 1.65, radius: 280, kb: 390, desc: '280px devastating kinetic rings every 1.65s.' }
+        { dmg: 42, cd: 2.60, radius: 195, kb: 270, desc: 'Wide shockwave ring damages & blasts enemies back.' },
+        { dmg: 60, cd: 2.25, radius: 225, kb: 310, desc: '+30px radius, heavier knockback & faster pulse.' },
+        { dmg: 84, cd: 1.90, radius: 260, kb: 350, desc: 'Massive 260px pulse with +40% damage.' },
+        { dmg: 112, cd: 1.60, radius: 300, kb: 400, desc: '300px screen-clearing crowd control every 1.6s.' },
+        { dmg: 150, cd: 1.30, radius: 345, kb: 460, desc: '345px devastating kinetic rings every 1.3s.' }
       ],
-      evoDesc: 'EVOLVE: Pulls enemies inward before detonating a massive double-wave explosion!'
+      evoDesc: 'EVOLVE: Pulls enemies into a singularity then detonates a triple-wave supernova!'
     }
   };
 
@@ -1040,65 +1040,65 @@
           evoName: 'Hyper-Gatling Railgun',
           role: 'Auto-Aim Bolts',
           levels: [
-            'Fires cyan bolts at nearest enemy within 450px.',
-            '2 bolts per volley, +33% damage, faster fire rate.',
-            '3-bolt spread, +1 Pierce, higher damage.',
-            '4-bolt spread, faster cooldown & stronger bolts.',
-            '5-bolt fan, +1 Pierce (2 total), max base power.'
+            'Fires 2 piercing cyan bolts at nearest enemy within 540px.',
+            '3-bolt volley, +42% damage, faster fire rate.',
+            '4-bolt spread, +1 Pierce (2 total), heavy damage.',
+            '5-bolt barrage, rapid cooldown & lethal bolts.',
+            '7-bolt fan, 3 Pierce, overwhelming firepower.'
           ],
-          evoDesc: 'EVOLVE: Ultra-fast piercing rail beams with explosive impact sparks!'
+          evoDesc: 'EVOLVE: 5 ultra-fast piercing rail beams with huge explosive shock sparks!'
         },
         blades: {
           name: 'Orbital Sawblades',
           evoName: 'Plasma Vortex',
           role: 'Orbit Defense',
           levels: [
-            '2 magenta energy blades orbit you with knockback.',
-            '+1 Blade (3), wider orbit & faster rotation.',
-            '+1 Blade (4), +36% damage & wider coverage.',
-            '+1 Blade (5), higher angular speed & damage.',
-            '6 lethal blades spinning at peak velocity.'
+            '3 magenta energy blades orbit you with strong knockback.',
+            '+1 Blade (4), wider orbit & faster spin.',
+            '+1 Blade (5), +35% damage & wider shred zone.',
+            '+1 Blade (6), high-speed defensive blender.',
+            '8 lethal blades shredding everything nearby.'
           ],
-          evoDesc: 'EVOLVE: Permanent double-ring of fiery plasma blades that ignite enemies!'
+          evoDesc: 'EVOLVE: 15-blade double plasma vortex that rapidly incinerates enemies!'
         },
         tesla: {
           name: 'Arc Tesla Coil',
           evoName: 'Storm Conductor',
           role: 'Chain Lightning',
           levels: [
-            'Zaps nearest foe, chaining 2x with 0.4s micro-stun.',
-            'Chains to 3 foes, +33% damage, faster cooldown.',
-            'Chains to 5 foes across wider arc range.',
-            'Chains to 7 foes with heavy stun pressure.',
-            '9-target lightning arcs under 1s cooldown.'
+            'Zaps nearest foe, chaining 3x with 0.55s stun-slow.',
+            'Chains to 5 foes, +41% damage, faster cooldown.',
+            'Chains to 7 foes across wide arc range.',
+            'Chains to 10 foes with relentless stun lockdown.',
+            '14-target lightning storm every 0.68s.'
           ],
-          evoDesc: 'EVOLVE: Strikes 3 primary targets at once with AoE thunderclaps on final bounce!'
+          evoDesc: 'EVOLVE: Strikes 4 primary targets (14 chains each) with massive AoE thunderclaps!'
         },
         nova: {
           name: 'Nova Shockwave',
           evoName: 'Supernova Singularity',
           role: 'AoE Knockback',
           levels: [
-            'Expanding shockwave ring damages & knocks back foes.',
-            '+25px radius, stronger knockback & shorter cooldown.',
-            'Massive 215px pulse with +37% damage.',
-            'Rapid 2.0s crowd-control waves.',
-            '280px devastating kinetic rings every 1.65s.'
+            'Wide shockwave ring damages & blasts enemies back.',
+            '+30px radius, heavier knockback & faster pulse.',
+            'Massive 260px pulse with +40% damage.',
+            '300px screen-clearing crowd control every 1.6s.',
+            '345px devastating kinetic rings every 1.3s.'
           ],
-          evoDesc: 'EVOLVE: Pulls enemies inward before detonating a massive double-wave explosion!'
+          evoDesc: 'EVOLVE: Pulls enemies into a singularity then detonates a triple-wave supernova!'
         }
       },
       passives: {
-        overclock: { name: 'Overclock Core', desc: '-8% Weapon Cooldown per level. (Evolves Pulse Blaster)' },
-        thruster:  { name: 'Thruster Array', desc: '+10% Move Speed per level. (Evolves Orbital Sawblades)' },
-        magfield:  { name: 'Mag-Field Emitter', desc: '+25% Pickup Radius & pull speed. (Evolves Arc Tesla)' },
-        plating:   { name: 'Nano-Plating', desc: '+25 Max HP, +0.6 Regen/s, +2 Armor. (Evolves Nova)' },
-        targeting: { name: 'Targeting Matrix', desc: '+6% Crit Chance & +25% Crit Damage per level.' },
-        capacitor: { name: 'High-Energy Cap', desc: '+12% Global Weapon Damage per level.' }
+        overclock: { name: 'Overclock Core', desc: '-10% Weapon Cooldown per level. (Evolves Pulse Blaster)' },
+        thruster:  { name: 'Thruster Array', desc: '+12% Move Speed per level. (Evolves Orbital Sawblades)' },
+        magfield:  { name: 'Mag-Field Emitter', desc: '+28% Pickup Radius & pull speed. (Evolves Arc Tesla)' },
+        plating:   { name: 'Nano-Plating', desc: '+30 Max HP, +1.0 Regen/s, +3 Armor. (Evolves Nova)' },
+        targeting: { name: 'Targeting Matrix', desc: '+8% Crit Chance & +35% Crit Damage per level.' },
+        capacitor: { name: 'High-Energy Cap', desc: '+18% Global Weapon Damage per level.' }
       },
       shop: {
-        permDamage: { name: 'Weapon Amp', desc: '+8% Base Damage' },
-        permHP:     { name: 'Hull Integrity', desc: '+15 Base Max HP' },
+        permDamage: { name: 'Weapon Amp', desc: '+10% Base Damage' },
+        permHP:     { name: 'Hull Integrity', desc: '+20 Base Max HP' },
         permSpeed:  { name: 'Ion Thrusters', desc: '+5% Move Speed' },
         permGreed:  { name: 'Data Miner', desc: '+15% Credits & XP' }
       }
@@ -1165,65 +1165,65 @@
           evoName: 'เรลกันแก็ตลิ่งไฮเปอร์',
           role: 'ยิงเล็งอัตโนมัติ',
           levels: [
-            'ยิงกระสุนพลังงานสีฟ้าใส่ศัตรูใกล้สุดในระยะ 450px',
-            'ยิงครั้งละ 2 นัด, ดาเมจ +33% และยิงเร็วขึ้น',
-            'ยิงกระจาย 3 นัด, เจาะทะลุ +1 ตัว, ดาเมจสูงขึ้น',
-            'ยิงกระจาย 4 นัด, คูลดาวน์ไวขึ้นและแรงขึ้น',
-            'ยิงพัด 5 นัด, เจาะทะลุ 2 ตัว, พลังพื้นฐานสูงสุด'
+            'ยิงกระสุนเจาะทะลุ 2 นัดใส่ศัตรูใกล้สุดในระยะ 540px',
+            'ยิงชุดละ 3 นัด, ดาเมจ +42% และยิงรัวขึ้น',
+            'ยิงกระจาย 4 นัด, เจาะทะลุ 2 ตัว, ดาเมจรุนแรง',
+            'ยิงกระจาย 5 นัด คูลดาวน์ไวและแรงมาก',
+            'ยิงพัด 7 นัด เจาะทะลุ 3 ตัว พลังทำลายล้างมหาศาล'
           ],
-          evoDesc: 'วิวัฒนาการ: ลำแสงเรลกันความเร็วสูงเจาะทะลุพร้อมระเบิดประกายไฟ!'
+          evoDesc: 'วิวัฒนาการ: ลำแสงเรลกัน 5 เส้นความเร็วสูงเจาะทะลุพร้อมระเบิดวงกว้าง!'
         },
         blades: {
           name: 'ใบเลื่อยโคจรรอบตัว',
           evoName: 'พลาสมาวอร์เท็กซ์',
           role: 'ป้องกันรอบตัว',
           levels: [
-            'ใบเลื่อยพลังงาน 2 ใบหมุนรอบตัวพร้อมผลักศัตรู',
-            'เพิ่มใบเลื่อย (3 ใบ), วงโคจรกว้างและหมุนเร็วขึ้น',
-            'เพิ่มใบเลื่อย (4 ใบ), ดาเมจ +36% ครอบคลุมกว้างขึ้น',
-            'เพิ่มใบเลื่อย (5 ใบ), ความเร็วรอบและดาเมจสูงขึ้น',
-            'ใบเลื่อยสังหาร 6 ใบหมุนด้วยความเร็วสูงสุด'
+            'ใบเลื่อยพลังงาน 3 ใบหมุนรอบตัวพร้อมผลักศัตรูแรง',
+            'เพิ่มใบเลื่อย (4 ใบ), วงโคจรกว้างและหมุนไวขึ้น',
+            'เพิ่มใบเลื่อย (5 ใบ), ดาเมจ +35% ปั่นศัตรูรอบทิศ',
+            'เพิ่มใบเลื่อย (6 ใบ), เครื่องปั่นป้องกันความเร็วสูง',
+            'ใบเลื่อยสังหาร 8 ใบ กวาดศัตรูทุกตัวที่เข้าใกล้'
           ],
-          evoDesc: 'วิวัฒนาการ: ใบเลื่อยพลาสมาไฟ 2 ชั้นถาวรที่เผาไหม้ศัตรูต่อเนื่อง!'
+          evoDesc: 'วิวัฒนาการ: ใบเลื่อยพลาสมาไฟ 15 ใบ 2 ชั้น เผาไหม้ศัตรูอย่างรวดเร็ว!'
         },
         tesla: {
           name: 'คอยล์สายฟ้าเทสลา',
           evoName: 'สายฟ้าพิโรธ',
           role: 'ชิ่งสายฟ้า',
           levels: [
-            'ช็อตศัตรูใกล้สุดและชิ่ง 2 เป้าหมาย พร้อมสโลว์ 0.4 วิ',
-            'ชิ่ง 3 เป้าหมาย, ดาเมจ +33%, คูลดาวน์ไวขึ้น',
-            'ชิ่ง 5 เป้าหมายในระยะที่กว้างขึ้น',
-            'ชิ่ง 7 เป้าหมาย ควบคุมฝูงศัตรูได้หนักหน่วง',
-            'สายฟ้าชิ่ง 9 เป้าหมาย คูลดาวน์ต่ำกว่า 1 วินาที'
+            'ช็อตศัตรูใกล้สุดชิ่ง 3 เป้าหมาย พร้อมสโลว์ 0.55 วิ',
+            'ชิ่ง 5 เป้าหมาย, ดาเมจ +41%, คูลดาวน์ไวขึ้น',
+            'ชิ่ง 7 เป้าหมายในระยะสายฟ้ากว้างขึ้น',
+            'ชิ่ง 10 เป้าหมาย ล็อกฝูงศัตรูแทบขยับไม่ได้',
+            'พายุสายฟ้าชิ่ง 14 เป้าหมายทุก 0.68 วินาที'
           ],
-          evoDesc: 'วิวัฒนาการ: ฟาด 3 เป้าหมายหลักพร้อมกัน พร้อมระเบิดสายฟ้า AoE ที่จุดสุดท้าย!'
+          evoDesc: 'วิวัฒนาการ: ฟาด 4 เป้าหมายหลัก (ชิ่งสายละ 14 ตัว) พร้อมระเบิดสายฟ้า AoE!'
         },
         nova: {
           name: 'คลื่นกระแทกโนวา',
           evoName: 'หลุมดำซูเปอร์โนวา',
           role: 'ระเบิดผลักรอบตัว',
           levels: [
-            'ปล่อยคลื่นวงแหวนสร้างดาเมจและผลักศัตรูรอบตัว',
-            'รัศมี +25px, แรงผลักมากขึ้นและคูลดาวน์สั้นลง',
-            'คลื่นยักษ์ 215px พร้อมดาเมจเพิ่มขึ้น +37%',
-            'ปล่อยคลื่นคุมฝูงต่อเนื่องทุก 2.0 วินาที',
-            'วงแหวนพลังงาน 280px รุนแรงทุก 1.65 วินาที'
+            'ปล่อยคลื่นวงแหวนกว้างสร้างดาเมจและผลักศัตรูกระเด็น',
+            'รัศมี +30px, แรงผลักหนักขึ้นและปล่อยไวขึ้น',
+            'คลื่นยักษ์ 260px พร้อมดาเมจเพิ่มขึ้น +40%',
+            'คลื่นล้างจอ 300px คุมฝูงทุก 1.6 วินาที',
+            'วงแหวนพลังงาน 345px สุดโหดทุก 1.3 วินาที'
           ],
-          evoDesc: 'วิวัฒนาการ: ดูดศัตรูเข้าศูนย์กลางก่อนระเบิดคลื่นคู่สุดมหาศาล!'
+          evoDesc: 'วิวัฒนาการ: ดูดศัตรูเข้าหลุมดำก่อนระเบิดคลื่นซูเปอร์โนวา 3 ชั้น!'
         }
       },
       passives: {
-        overclock: { name: 'แกนโอเวอร์คล็อก', desc: 'ลดคูลดาวน์อาวุธ -8% ต่อเลเวล (วิวัฒนาการปืนพัลส์)' },
-        thruster:  { name: 'ชุดไอพ่นขับดัน', desc: 'เพิ่มความเร็วเคลื่อนที่ +10% ต่อเลเวล (วิวัฒนาการใบเลื่อย)' },
-        magfield:  { name: 'ตัวปล่อยสนามแม่เหล็ก', desc: 'เพิ่มระยะและสปีดดูดไอเทม +25% (วิวัฒนาการเทสลา)' },
-        plating:   { name: 'เกราะนาโนเพลต', desc: '+25 HP สูงสุด, +0.6 ฟื้นฟู/วิ, +2 เกราะ (วิวัฒนาการโนวา)' },
-        targeting: { name: 'เมทริกซ์เล็งเป้า', desc: 'เพิ่มโอกาสคริ +6% และดาเมจคริ +25% ต่อเลเวล' },
-        capacitor: { name: 'ตัวเก็บประจุพลังงาน', desc: 'เพิ่มดาเมจอาวุธทั้งหมด +12% ต่อเลเวล' }
+        overclock: { name: 'แกนโอเวอร์คล็อก', desc: 'ลดคูลดาวน์อาวุธ -10% ต่อเลเวล (วิวัฒนาการปืนพัลส์)' },
+        thruster:  { name: 'ชุดไอพ่นขับดัน', desc: 'เพิ่มความเร็วเคลื่อนที่ +12% ต่อเลเวล (วิวัฒนาการใบเลื่อย)' },
+        magfield:  { name: 'ตัวปล่อยสนามแม่เหล็ก', desc: 'เพิ่มระยะและสปีดดูดไอเทม +28% (วิวัฒนาการเทสลา)' },
+        plating:   { name: 'เกราะนาโนเพลต', desc: '+30 HP สูงสุด, +1.0 ฟื้นฟู/วิ, +3 เกราะ (วิวัฒนาการโนวา)' },
+        targeting: { name: 'เมทริกซ์เล็งเป้า', desc: 'เพิ่มโอกาสคริ +8% และดาเมจคริ +35% ต่อเลเวล' },
+        capacitor: { name: 'ตัวเก็บประจุพลังงาน', desc: 'เพิ่มดาเมจอาวุธทั้งหมด +18% ต่อเลเวล' }
       },
       shop: {
-        permDamage: { name: 'ขยายพลังอาวุธ', desc: 'ดาเมจพื้นฐาน +8%' },
-        permHP:     { name: 'เสริมโครงสร้างยาน', desc: 'HP สูงสุดพื้นฐาน +15' },
+        permDamage: { name: 'ขยายพลังอาวุธ', desc: 'ดาเมจพื้นฐาน +10%' },
+        permHP:     { name: 'เสริมโครงสร้างยาน', desc: 'HP สูงสุดพื้นฐาน +20' },
         permSpeed:  { name: 'ไอพ่นไอออน', desc: 'ความเร็วเคลื่อนที่ +5%' },
         permGreed:  { name: 'เครื่องขุดข้อมูล', desc: 'เครดิต & XP +15%' }
       }
@@ -1787,7 +1787,7 @@
   let run = null;
 
   function createRun() {
-    const baseMaxHP = 100 + saveData.permHP * 15;
+    const baseMaxHP = 130 + saveData.permHP * 20;
     const r = {
       time: 0,
       endless: false,
@@ -1795,7 +1795,7 @@
       credits: 0,
       xp: 0,
       level: 1,
-      xpNext: 22,
+      xpNext: 18,
       spawnTimer: 0.4,
       nextBossMinute: 1,
       architectSpawned: false,
@@ -1868,20 +1868,20 @@
     const lvTarget = r.passives.targeting || 0;
     const lvCap = r.passives.capacitor || 0;
 
-    p.maxHP = 100 + saveData.permHP * 15 + lvPlating * 25;
+    p.maxHP = 130 + saveData.permHP * 20 + lvPlating * 30;
     if (keepRatio) {
       p.hp = p.maxHP;
     } else if (p.maxHP > oldMax) {
       p.hp = Math.min(p.maxHP, p.hp + (p.maxHP - oldMax));
     }
-    p.regen = 0.5 + lvPlating * 0.6;
-    p.armor = lvPlating * 2;
-    p.speed = 190 * (1 + saveData.permSpeed * 0.05 + lvThruster * 0.10);
-    p.pickupR = 65 * (1 + lvMag * 0.25);
-    p.dmgMult = (1 + saveData.permDamage * 0.08) * (1 + lvCap * 0.12);
-    p.cdMult = Math.max(0.35, 1 - lvOverclock * 0.08);
-    p.critChance = Math.min(0.85, 0.05 + lvTarget * 0.06);
-    p.critMult = 2.0 + lvTarget * 0.25;
+    p.regen = 1.2 + lvPlating * 1.0;
+    p.armor = lvPlating * 3;
+    p.speed = 210 * (1 + saveData.permSpeed * 0.05 + lvThruster * 0.12);
+    p.pickupR = 90 * (1 + lvMag * 0.28);
+    p.dmgMult = (1 + saveData.permDamage * 0.10) * (1 + lvCap * 0.18);
+    p.cdMult = Math.max(0.25, 1 - lvOverclock * 0.10);
+    p.critChance = Math.min(0.95, 0.12 + lvTarget * 0.08);
+    p.critMult = 2.25 + lvTarget * 0.35;
   }
 
   /* =========================================================================
@@ -1939,7 +1939,7 @@
      ========================================================================= */
   function getHpMult(timeSec) {
     const minutes = Math.floor(timeSec / 30) * 0.5;
-    return 1 + (minutes * 0.45) + Math.pow(minutes, 1.6) * 0.15;
+    return 1 + (minutes * 0.36) + Math.pow(minutes, 1.5) * 0.11;
   }
 
   function spawnEnemy(type, x, y, opts = {}) {
@@ -2176,7 +2176,7 @@
       });
 
       // Occasional heal orb
-      if (Math.random() < 0.015) {
+      if (Math.random() < 0.032) {
         run.pickups.push({ type: 'heal', x: e.x, y: e.y, r: 10, pulse: 0 });
       }
     }
@@ -2220,7 +2220,8 @@
     if (run.xp >= run.xpNext) {
       run.xp -= run.xpNext;
       run.level++;
-      run.xpNext = Math.round(22 + run.level * 14 + Math.pow(run.level, 1.38) * 4);
+      run.xpNext = Math.round(18 + run.level * 11 + Math.pow(run.level, 1.32) * 3);
+      run.player.hp = Math.min(run.player.maxHP, run.player.hp + run.player.maxHP * 0.10);
       sound.playLevelUp();
       openLevelUpModal(false);
     }
@@ -2256,17 +2257,17 @@
     if (wb) {
       wb.timer -= dt;
       const cfg = WEAPONS.blaster.levels[wb.level - 1];
-      const cd = (wb.evolved ? 0.14 : cfg.cd) * p.cdMult;
+      const cd = (wb.evolved ? 0.11 : cfg.cd) * p.cdMult;
       if (wb.timer <= 0) {
-        const target = findNearestEnemy(p.x, p.y, wb.evolved ? 560 : 450);
+        const target = findNearestEnemy(p.x, p.y, wb.evolved ? 640 : 540);
         if (target) {
           wb.timer = cd;
           const baseAng = Math.atan2(target.y - p.y, target.x - p.x);
-          const count = wb.evolved ? 3 : cfg.count;
-          const spread = wb.evolved ? 0.11 : 0.14;
-          const dmg = wb.evolved ? 48 : cfg.dmg;
-          const speed = wb.evolved ? 980 : cfg.speed;
-          const pierce = wb.evolved ? 4 : cfg.pierce;
+          const count = wb.evolved ? 5 : cfg.count;
+          const spread = wb.evolved ? 0.095 : 0.125;
+          const dmg = wb.evolved ? 68 : cfg.dmg;
+          const speed = wb.evolved ? 1080 : cfg.speed;
+          const pierce = wb.evolved ? 6 : cfg.pierce;
 
           for (let i = 0; i < count; i++) {
             const offset = (i - (count - 1) / 2) * spread;
@@ -2276,11 +2277,11 @@
               y: p.y + Math.sin(ang) * 14,
               vx: Math.cos(ang) * speed,
               vy: Math.sin(ang) * speed,
-              r: wb.evolved ? 5 : 4.5,
+              r: wb.evolved ? 6 : 5,
               dmg,
               pierce,
               hitSet: new Set(),
-              life: 0.95,
+              life: 1.05,
               evolved: wb.evolved,
               weaponId: 'blaster',
               color: wb.evolved ? '#fff6a0' : '#00f3ff'
@@ -2288,7 +2289,7 @@
           }
           sound.playShoot(wb.evolved ? 1.35 : 1.0);
         } else {
-          wb.timer = 0.08;
+          wb.timer = 0.06;
         }
       }
     }
@@ -2297,11 +2298,11 @@
     const wo = run.weapons.blades;
     if (wo) {
       const cfg = WEAPONS.blades.levels[wo.level - 1];
-      const angSpeed = (wo.evolved ? 6.2 : cfg.speed) / Math.max(0.55, p.cdMult);
+      const angSpeed = (wo.evolved ? 7.2 : cfg.speed) / Math.max(0.5, p.cdMult);
       wo.angle += angSpeed * dt;
 
       const rings = wo.evolved
-        ? [{ count: 5, radius: 74, dir: 1, dmg: 52 }, { count: 7, radius: 126, dir: -0.85, dmg: 64 }]
+        ? [{ count: 6, radius: 76, dir: 1, dmg: 75 }, { count: 9, radius: 132, dir: -0.9, dmg: 95 }]
         : [{ count: cfg.count, radius: cfg.radius, dir: 1, dmg: cfg.dmg }];
 
       for (let rIdx = 0; rIdx < rings.length; rIdx++) {
@@ -2310,9 +2311,9 @@
           const a = wo.angle * ring.dir + (Math.PI * 2 * i) / ring.count;
           const bx = p.x + Math.cos(a) * ring.radius;
           const by = p.y + Math.sin(a) * ring.radius;
-          const bladeR = wo.evolved ? 15 : 13;
+          const bladeR = wo.evolved ? 18 : 15;
 
-          const nearby = grid.query(bx, by, bladeR + 40, queryBuf);
+          const nearby = grid.query(bx, by, bladeR + 42, queryBuf);
           for (let j = 0; j < nearby.length; j++) {
             const e = nearby[j];
             if (e.hp <= 0 || e.bladeCooldown > 0) continue;
@@ -2320,11 +2321,11 @@
             const dy = e.y - by;
             const rr = bladeR + e.r;
             if (dx * dx + dy * dy <= rr * rr) {
-              e.bladeCooldown = 0.25;
+              e.bladeCooldown = 0.16;
               const dist = Math.hypot(e.x - p.x, e.y - p.y) || 1;
-              damageEnemy(e, ring.dmg, 'blades', ((e.x - p.x) / dist) * 14, ((e.y - p.y) / dist) * 14);
+              damageEnemy(e, ring.dmg, 'blades', ((e.x - p.x) / dist) * 22, ((e.y - p.y) / dist) * 22);
               if (wo.evolved) {
-                e.burnTimer = 2.5;
+                e.burnTimer = 3.0;
               }
               spawnParticles(bx, by, wo.evolved ? '#ff6600' : '#ff00aa', 3, 95, 2.5, 0.22);
             }
@@ -2339,23 +2340,23 @@
       wt.timer -= dt;
       const cfg = WEAPONS.tesla.levels[wt.level - 1];
       if (wt.timer <= 0) {
-        const primaries = wt.evolved ? 3 : 1;
+        const primaries = wt.evolved ? 4 : 1;
         const usedPrimary = new Set();
         let fired = false;
 
         for (let pIdx = 0; pIdx < primaries; pIdx++) {
-          const first = findNearestEnemy(p.x, p.y, 440, usedPrimary);
+          const first = findNearestEnemy(p.x, p.y, 540, usedPrimary);
           if (!first) break;
           fired = true;
           usedPrimary.add(first);
 
           const hitChain = new Set([first]);
           const pts = [{ x: p.x, y: p.y }, { x: first.x, y: first.y }];
-          const dmg = wt.evolved ? 95 : cfg.dmg;
-          const chains = wt.evolved ? 9 : cfg.chains;
-          const range = wt.evolved ? 185 : cfg.range;
+          const dmg = wt.evolved ? 145 : cfg.dmg;
+          const chains = wt.evolved ? 14 : cfg.chains;
+          const range = wt.evolved ? 240 : cfg.range;
 
-          first.slowTimer = Math.max(first.slowTimer, 0.4);
+          first.slowTimer = Math.max(first.slowTimer, 0.55);
           damageEnemy(first, dmg, 'tesla');
 
           let cur = first;
@@ -2364,15 +2365,15 @@
             if (!next) break;
             hitChain.add(next);
             pts.push({ x: next.x, y: next.y });
-            next.slowTimer = Math.max(next.slowTimer, 0.4);
-            damageEnemy(next, dmg * 0.92, 'tesla');
+            next.slowTimer = Math.max(next.slowTimer, 0.55);
+            damageEnemy(next, dmg * 0.95, 'tesla');
             cur = next;
           }
 
           run.lightningArcs.push({
             pts,
-            life: 0.16,
-            maxLife: 0.16,
+            life: 0.18,
+            maxLife: 0.18,
             color: wt.evolved ? '#fde047' : '#60a5fa'
           });
 
@@ -2381,11 +2382,11 @@
             run.shockwaves.push({
               x: cur.x,
               y: cur.y,
-              r: 12,
-              maxR: 115,
-              speed: 520,
-              dmg: 110,
-              kb: 80,
+              r: 14,
+              maxR: 145,
+              speed: 600,
+              dmg: 160,
+              kb: 110,
               weaponId: 'tesla',
               color: '#fde047',
               hitSet: new Set()
@@ -2395,10 +2396,10 @@
         }
 
         if (fired) {
-          wt.timer = (wt.evolved ? 0.78 : cfg.cd) * p.cdMult;
+          wt.timer = (wt.evolved ? 0.55 : cfg.cd) * p.cdMult;
           sound.playZap();
         } else {
-          wt.timer = 0.12;
+          wt.timer = 0.10;
         }
       }
     }
@@ -2409,13 +2410,13 @@
       wn.timer -= dt;
       const cfg = WEAPONS.nova.levels[wn.level - 1];
       if (wn.timer <= 0) {
-        wn.timer = (wn.evolved ? 2.1 : cfg.cd) * p.cdMult;
+        wn.timer = (wn.evolved ? 1.7 : cfg.cd) * p.cdMult;
         if (wn.evolved) {
           run.singularities.push({
             x: p.x,
             y: p.y,
-            pullTimer: 0.42,
-            radius: 320
+            pullTimer: 0.36,
+            radius: 380
           });
         } else {
           run.shockwaves.push({
@@ -2423,7 +2424,7 @@
             y: p.y,
             r: 18,
             maxR: cfg.radius,
-            speed: 440,
+            speed: 520,
             dmg: cfg.dmg,
             kb: cfg.kb,
             weaponId: 'nova',
@@ -2523,15 +2524,19 @@
       if (s.pullTimer <= 0) {
         run.singularities.splice(i, 1);
         run.shockwaves.push({
-          x: s.x, y: s.y, r: 20, maxR: 330, speed: 620,
-          dmg: 145, kb: 440, weaponId: 'nova', color: '#ff3366', hitSet: new Set()
+          x: s.x, y: s.y, r: 24, maxR: 400, speed: 700,
+          dmg: 210, kb: 520, weaponId: 'nova', color: '#ff3366', hitSet: new Set()
         });
         run.shockwaves.push({
-          x: s.x, y: s.y, r: 5, maxR: 280, speed: 460,
-          dmg: 110, kb: 320, weaponId: 'nova', color: '#ffd000', hitSet: new Set()
+          x: s.x, y: s.y, r: 10, maxR: 340, speed: 540,
+          dmg: 165, kb: 380, weaponId: 'nova', color: '#ffd000', hitSet: new Set()
+        });
+        run.shockwaves.push({
+          x: s.x, y: s.y, r: 2, maxR: 280, speed: 410,
+          dmg: 130, kb: 260, weaponId: 'nova', color: '#00f3ff', hitSet: new Set()
         });
         sound.playNova();
-        addShake(10);
+        addShake(11);
       }
     }
 
@@ -2583,14 +2588,14 @@
 
           // Hyper-Gatling Railgun explosive sparks
           if (b.evolved) {
-            const splash = grid.query(b.x, b.y, 62, []);
+            const splash = grid.query(b.x, b.y, 85, []);
             for (let k = 0; k < splash.length; k++) {
               const se = splash[k];
               if (se === e || se.hp <= 0) continue;
               const sdx = se.x - b.x;
               const sdy = se.y - b.y;
-              if (sdx * sdx + sdy * sdy <= 62 * 62) {
-                damageEnemy(se, b.dmg * 0.45, 'blaster');
+              if (sdx * sdx + sdy * sdy <= 85 * 85) {
+                damageEnemy(se, b.dmg * 0.65, 'blaster');
               }
             }
           }
@@ -2622,8 +2627,8 @@
         e.burnTimer -= dt;
         e.burnTick -= dt;
         if (e.burnTick <= 0) {
-          e.burnTick = 0.4;
-          damageEnemy(e, 18, 'blades');
+          e.burnTick = 0.3;
+          damageEnemy(e, 34, 'blades');
           spawnParticles(e.x, e.y, '#ff6600', 2, 50, 2.2, 0.25);
           if (e.hp <= 0) {
             run.enemies.splice(i, 1);
@@ -2635,7 +2640,7 @@
       const dx = p.x - e.x;
       const dy = p.y - e.y;
       const dist = Math.hypot(dx, dy) || 1;
-      const slowMult = e.slowTimer > 0 ? 0.6 : 1.0;
+      const slowMult = e.slowTimer > 0 ? 0.5 : 1.0;
 
       // Movement by archetype
       if (e.type === 'charger') {
@@ -2829,7 +2834,7 @@
     if (p.iFrames > 0 || gameState !== 'playing') return;
     const dmg = Math.max(1, Math.round(rawDmg - p.armor));
     p.hp = Math.max(0, p.hp - dmg);
-    p.iFrames = 0.45;
+    p.iFrames = 0.60;
     addShake(9);
     sound.playHurt();
     spawnParticles(p.x, p.y, '#ff3355', 14, 180, 3.5, 0.35);
@@ -3061,7 +3066,7 @@
       const p = run.player;
       const cfg = WEAPONS.blades.levels[wo.level - 1];
       const rings = wo.evolved
-        ? [{ count: 5, radius: 74, dir: 1 }, { count: 7, radius: 126, dir: -0.85 }]
+        ? [{ count: 6, radius: 76, dir: 1 }, { count: 9, radius: 132, dir: -0.9 }]
         : [{ count: cfg.count, radius: cfg.radius, dir: 1 }];
       for (let rIdx = 0; rIdx < rings.length; rIdx++) {
         const ring = rings[rIdx];
