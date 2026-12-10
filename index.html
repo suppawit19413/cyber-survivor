@@ -989,7 +989,7 @@
       shopTitle: 'Cybernetic Upgrades',
       resetSave: 'Reset Save',
       startRun: 'START RUN',
-      controlsHint: 'Mobile: Drag anywhere &bull; PC: WASD / Arrows or Mouse Drag<br>Survive 10:00 &amp; Defeat THE ARCHITECT',
+      controlsHint: 'Mobile: Drag anywhere &bull; PC: WASD / Arrows or Mouse Drag<br>Survive 30:00 &amp; Defeat 18 Bosses (Final: THE ARCHITECT)',
       levelupSub: 'Choose a module upgrade (Keys 1 / 2 / 3)',
       pauseTitle: 'SYSTEM PAUSED',
       buildStats: 'Current Build Stats',
@@ -1009,17 +1009,25 @@
       bossChestTitle: 'BOSS CHEST CACHE!',
       levelUpTitle: lv => `LEVEL ${lv} UPGRADE`,
       evolvedToast: name => `EVOLVED: ${name}!`,
-      startToast: 'SURVIVE 10:00 — DEFEAT THE ARCHITECT',
+      startToast: 'SURVIVE 30:00 — 18 BOSSES AWAIT',
       magnetToast: 'MAGNET PULSE: ALL XP COLLECTED!',
       endlessToast: 'ENDLESS OVERDRIVE ENGAGED!',
       bossWarning: name => `WARNING: ${name}`,
-      architectWarning: 'FINAL BOSS: THE ARCHITECT',
+      majorBossWarning: name => `CHAPTER BOSS: ${name}`,
+      architectWarning: 'FINAL BOSS (30:00): THE ARCHITECT',
       bossWarden: m => `ELITE WARDEN MK-${m}`,
+      bossMajor: {
+        phantom: 'PHANTOM INTERCEPTOR',
+        juggernaut: 'VOID JUGGERNAUT',
+        solar: 'SOLAR OVERLORD',
+        seraph: 'CRYO SERAPH',
+        hydra: 'OMEGA HYDRA'
+      },
       bossArchitect: 'THE ARCHITECT',
       resetConfirm: 'Reset all saved credits, records, and permanent upgrades?',
       victoryTitle: 'VICTORY // ARCHITECT PURGED',
       gameoverTitle: 'SYSTEM OFFLINE',
-      victorySub: 'You conquered the 10-minute protocol!',
+      victorySub: 'You conquered the 30-minute protocol!',
       endlessOverSub: 'Endless Overdrive Terminated',
       gameoverSub: 'Swarm overwhelmed your core',
       bonusName: 'Nano-Repair & Credits',
@@ -1114,7 +1122,7 @@
       shopTitle: 'อัปเกรดถาวรไซเบอร์เนติกส์',
       resetSave: 'ล้างเซฟ',
       startRun: 'เริ่มภารกิจ',
-      controlsHint: 'มือถือ: ลากนิ้วตรงไหนก็ได้ &bull; คอม: WASD / ลูกศร หรือคลิกลากเมาส์<br>เอาชีวิตรอดครบ 10:00 และโค่น THE ARCHITECT',
+      controlsHint: 'มือถือ: ลากนิ้วตรงไหนก็ได้ &bull; คอม: WASD / ลูกศร หรือคลิกลากเมาส์<br>เอาชีวิตรอด 30:00 ปราบบอสทั้ง 18 ตัว (บอสใหญ่: THE ARCHITECT)',
       levelupSub: 'เลือกอัปเกรดโมดูล (กดปุ่ม 1 / 2 / 3)',
       pauseTitle: 'หยุดเกมชั่วคราว',
       buildStats: 'ค่าสถานะปัจจุบัน',
@@ -1134,17 +1142,25 @@
       bossChestTitle: 'หีบสมบัติบอส!',
       levelUpTitle: lv => `เลเวลอัป LV ${lv}!`,
       evolvedToast: name => `วิวัฒนาการสำเร็จ: ${name}!`,
-      startToast: 'เอาชีวิตรอด 10:00 — โค่น THE ARCHITECT',
+      startToast: 'เอาชีวิตรอด 30:00 — พิชิตบอสทั้ง 18 ตัว!',
       magnetToast: 'คลื่นแม่เหล็ก: ดูดเพชร XP ทั้งหมด!',
       endlessToast: 'เข้าสู่โหมด ENDLESS OVERDRIVE!',
       bossWarning: name => `คำเตือน: ${name}`,
-      architectWarning: 'บอสสุดท้าย: THE ARCHITECT',
+      majorBossWarning: name => `บอสประจำบท: ${name}`,
+      architectWarning: 'บอสสุดท้าย (30:00): THE ARCHITECT',
       bossWarden: m => `บอสผู้คุม MK-${m}`,
+      bossMajor: {
+        phantom: 'จอมสังหารแฟนทอม',
+        juggernaut: 'ยักษ์เกราะสุญญากาศ',
+        solar: 'จอมราชันสุริยะ',
+        seraph: 'เทวทูตเยือกแข็ง',
+        hydra: 'โอเมก้าไฮดรา'
+      },
       bossArchitect: 'THE ARCHITECT (บอสใหญ่)',
       resetConfirm: 'ต้องการล้างเครดิต สถิติ และอัปเกรดถาวรทั้งหมดใช่หรือไม่?',
       victoryTitle: 'ชัยชนะ // กำจัด ARCHITECT สำเร็จ',
       gameoverTitle: 'ระบบถูกทำลาย',
-      victorySub: 'คุณพิชิตภารกิจเอาชีวิตรอด 10 นาทีสำเร็จ!',
+      victorySub: 'คุณพิชิตภารกิจเอาชีวิตรอด 30 นาทีสำเร็จ!',
       endlessOverSub: 'สิ้นสุดโหมด Endless Overdrive',
       gameoverSub: 'ฝูงศัตรูทำลายแกนพลังงานของคุณแล้ว',
       bonusName: 'ซ่อมแกนพลังงาน & เครดิต',
@@ -1797,7 +1813,9 @@
       level: 1,
       xpNext: 18,
       spawnTimer: 0.4,
-      nextBossMinute: 1,
+      nextWardenMinute: 2,
+      wardenCount: 0,
+      nextMajorIdx: 0,
       architectSpawned: false,
       activeBoss: null,
       magnetFlash: 0,
@@ -1939,7 +1957,7 @@
      ========================================================================= */
   function getHpMult(timeSec) {
     const minutes = Math.floor(timeSec / 30) * 0.5;
-    return 1 + (minutes * 0.36) + Math.pow(minutes, 1.5) * 0.11;
+    return 1 + (minutes * 0.24) + Math.pow(minutes, 1.38) * 0.055;
   }
 
   function spawnEnemy(type, x, y, opts = {}) {
@@ -2013,29 +2031,54 @@
       e.xpVal = 14;
       e.color = '#22d3ee';
     } else if (type === 'boss') {
-      const minute = Math.max(1, Math.round(run.time / 60));
+      const mk = opts.wardenMk || Math.max(1, Math.round(run.time / 120));
       e.isBoss = true;
+      e.bossKind = 'warden';
+      e.wardenMk = mk;
       e.r = 32;
-      e.hp = (650 + minute * 420) * mult;
-      e.speed = 76;
-      e.dmg = 24 + minute * 2;
+      e.hp = (650 + mk * 380) * mult;
+      e.speed = 78;
+      e.dmg = 22 + mk * 2;
       e.kbResist = 0.96;
-      e.xpVal = 80;
+      e.xpVal = 85;
       e.color = '#ff1e56';
-      e.bossName = T().bossWarden(minute);
+      e.bossName = T().bossWarden(mk);
       e.shootTimer = 1.8;
+    } else if (type === 'major_boss') {
+      const kind = opts.bossKind || 'phantom';
+      const tier = opts.tier || 1; // 1..5 (5,10,15,20,25 min)
+      e.isBoss = true;
+      e.isMajor = true;
+      e.bossKind = kind;
+      e.r = 36 + tier * 1.5;
+      e.hp = (1900 + tier * 1450) * mult;
+      e.speed = kind === 'phantom' ? 105 : (kind === 'juggernaut' ? 58 : 76);
+      e.dmg = 26 + tier * 3;
+      e.kbResist = 0.98;
+      e.xpVal = 150 + tier * 30;
+      const palette = {
+        phantom: '#ff2a85',
+        juggernaut: '#a855f7',
+        solar: '#ff8800',
+        seraph: '#38bdf8',
+        hydra: '#22c55e'
+      };
+      e.color = palette[kind] || '#ff1e56';
+      e.bossName = T().bossMajor[kind] || kind.toUpperCase();
+      e.shootTimer = 1.5;
     } else if (type === 'architect') {
       e.isBoss = true;
       e.isArchitect = true;
-      e.r = 44;
-      e.hp = 9500 * mult;
-      e.speed = 68;
-      e.dmg = 34;
+      e.bossKind = 'architect';
+      e.r = 46;
+      e.hp = 16000 * mult;
+      e.speed = 70;
+      e.dmg = 38;
       e.kbResist = 1.0;
-      e.xpVal = 250;
+      e.xpVal = 400;
       e.color = '#ffd000';
       e.bossName = T().bossArchitect;
-      e.shootTimer = 1.4;
+      e.shootTimer = 1.3;
     }
 
     e.maxHP = e.hp;
@@ -2043,7 +2086,9 @@
     if (e.isBoss) {
       run.activeBoss = e;
       sound.playBossAlert();
-      showToast(e.isArchitect ? T().architectWarning : T().bossWarning(e.bossName));
+      if (e.isArchitect) showToast(T().architectWarning);
+      else if (e.isMajor) showToast(T().majorBossWarning(e.bossName));
+      else showToast(T().bossWarning(e.bossName));
     }
     return e;
   }
@@ -2059,34 +2104,53 @@
     return { x, y };
   }
 
+  const MAJOR_BOSS_SCHEDULE = [
+    { sec: 300,  kind: 'phantom',    tier: 1 }, // 05:00
+    { sec: 600,  kind: 'juggernaut', tier: 2 }, // 10:00
+    { sec: 900,  kind: 'solar',      tier: 3 }, // 15:00
+    { sec: 1200, kind: 'seraph',     tier: 4 }, // 20:00
+    { sec: 1500, kind: 'hydra',      tier: 5 }  // 25:00
+  ];
+
   function updateWaveDirector(dt) {
     const t = run.time;
 
-    // 10:00 Final Boss: THE ARCHITECT
-    if (t >= 600 && !run.architectSpawned) {
+    // 30:00 Final Boss: THE ARCHITECT
+    if (t >= 1800 && !run.architectSpawned) {
       run.architectSpawned = true;
       const pt = spawnRingPoint();
       spawnEnemy('architect', pt.x, pt.y, { isBoss: true });
     }
 
-    // Every 60s Elite Boss (1:00..9:00, and every 60s in Endless)
-    const minuteMark = Math.floor(t / 60);
-    if (minuteMark >= run.nextBossMinute) {
-      if (minuteMark !== 10) {
+    // 5 Major Chapter Bosses (05:00, 10:00, 15:00, 20:00, 25:00)
+    if (run.nextMajorIdx < MAJOR_BOSS_SCHEDULE.length) {
+      const nextM = MAJOR_BOSS_SCHEDULE[run.nextMajorIdx];
+      if (t >= nextM.sec) {
+        run.nextMajorIdx++;
         const pt = spawnRingPoint();
-        spawnEnemy('boss', pt.x, pt.y, { isBoss: true });
+        spawnEnemy('major_boss', pt.x, pt.y, { isBoss: true, bossKind: nextM.kind, tier: nextM.tier });
       }
-      run.nextBossMinute = minuteMark + 1;
     }
 
-    // Regular pack spawning
+    // 12 Elite Wardens every 2 minutes (02,04,06,08,12,14,16,18,22,24,26,28 + Endless)
+    const minuteMark = Math.floor(t / 60);
+    if (minuteMark >= run.nextWardenMinute) {
+      if (minuteMark % 5 !== 0) {
+        run.wardenCount++;
+        const pt = spawnRingPoint();
+        spawnEnemy('boss', pt.x, pt.y, { isBoss: true, wardenMk: run.wardenCount });
+      }
+      run.nextWardenMinute = minuteMark + 2;
+    }
+
+    // Regular pack spawning (tuned for 30-minute run)
     run.spawnTimer -= dt;
     if (run.spawnTimer <= 0) {
       const minutes = t / 60;
-      const interval = Math.max(0.22, 1.05 - minutes * 0.085);
+      const interval = Math.max(0.18, 1.05 - minutes * 0.032);
       run.spawnTimer = interval;
 
-      const packSize = 2 + Math.floor(minutes * 0.85);
+      const packSize = 2 + Math.floor(minutes * 0.42);
       const basePt = spawnRingPoint();
 
       for (let i = 0; i < packSize; i++) {
@@ -2094,9 +2158,9 @@
         const oy = basePt.y + (Math.random() - 0.5) * 90;
         const roll = Math.random();
         let type = 'swarmer';
-        if (t >= 240 && roll < 0.18) type = 'splitter';
-        else if (t >= 150 && roll < 0.34) type = 'goliath';
-        else if (t >= 60 && roll < 0.55) type = 'charger';
+        if (t >= 360 && roll < 0.20) type = 'splitter';
+        else if (t >= 180 && roll < 0.36) type = 'goliath';
+        else if (t >= 60 && roll < 0.56) type = 'charger';
         spawnEnemy(type, ox, oy);
       }
     }
@@ -2675,28 +2739,76 @@
         e.vy = (dy / dist) * e.speed * slowMult;
       }
 
-      // Boss radial bullet patterns with dodgable gaps
+      // Boss bullet patterns (unique per Chapter Boss)
       if (e.isBoss) {
         e.shootTimer -= dt;
         if (e.shootTimer <= 0) {
           e.patternIdx++;
-          const isArch = e.isArchitect;
-          e.shootTimer = isArch ? 1.55 : 2.3;
-          const count = isArch ? 14 : 10;
-          const baseAng = Math.atan2(dy, dx) + (e.patternIdx % 2 === 0 ? 0 : Math.PI / count);
-          const spd = isArch ? 235 : 195;
-          for (let k = 0; k < count; k++) {
-            const a = baseAng + (Math.PI * 2 * k) / count;
-            run.enemyBullets.push({
-              x: e.x + Math.cos(a) * (e.r * 0.8),
-              y: e.y + Math.sin(a) * (e.r * 0.8),
-              vx: Math.cos(a) * spd,
-              vy: Math.sin(a) * spd,
-              r: isArch ? 6.5 : 5.5,
-              dmg: e.dmg * 0.75,
-              life: 4.5,
-              color: isArch ? '#ffd000' : '#ff3366'
-            });
+          const aim = Math.atan2(dy, dx);
+          const kind = e.bossKind || 'warden';
+
+          if (kind === 'solar') {
+            // Rotating twin-spiral storm
+            e.shootTimer = 0.45;
+            const arms = 6;
+            const baseAng = e.patternIdx * 0.38;
+            for (let k = 0; k < arms; k++) {
+              const a = baseAng + (Math.PI * 2 * k) / arms;
+              run.enemyBullets.push({
+                x: e.x + Math.cos(a) * (e.r * 0.75), y: e.y + Math.sin(a) * (e.r * 0.75),
+                vx: Math.cos(a) * 215, vy: Math.sin(a) * 215,
+                r: 6, dmg: e.dmg * 0.7, life: 4.5, color: '#ff9900'
+              });
+            }
+          } else if (kind === 'seraph') {
+            // Targeted 5-shot ice fan + occasional ring
+            e.shootTimer = 1.45;
+            const fan = 5;
+            for (let k = 0; k < fan; k++) {
+              const a = aim + (k - 2) * 0.16;
+              run.enemyBullets.push({
+                x: e.x + Math.cos(a) * (e.r * 0.75), y: e.y + Math.sin(a) * (e.r * 0.75),
+                vx: Math.cos(a) * 260, vy: Math.sin(a) * 260,
+                r: 6, dmg: e.dmg * 0.75, life: 4.2, color: '#38bdf8'
+              });
+            }
+          } else if (kind === 'hydra') {
+            // Crossfire volley + summon 2 mini-swarmers every 2nd volley
+            e.shootTimer = 1.9;
+            const count = 12;
+            const baseAng = aim + (e.patternIdx % 2 === 0 ? 0 : Math.PI / count);
+            for (let k = 0; k < count; k++) {
+              const a = baseAng + (Math.PI * 2 * k) / count;
+              run.enemyBullets.push({
+                x: e.x + Math.cos(a) * (e.r * 0.8), y: e.y + Math.sin(a) * (e.r * 0.8),
+                vx: Math.cos(a) * 205, vy: Math.sin(a) * 205,
+                r: 6, dmg: e.dmg * 0.75, life: 4.5, color: '#22c55e'
+              });
+            }
+            if (e.patternIdx % 2 === 0) {
+              spawnEnemy('mini', e.x + 30, e.y);
+              spawnEnemy('mini', e.x - 30, e.y);
+            }
+          } else {
+            // Warden, Phantom, Juggernaut, Architect radial rings
+            const isArch = e.isArchitect;
+            e.shootTimer = isArch ? 1.45 : (kind === 'phantom' ? 1.75 : (kind === 'juggernaut' ? 2.1 : 2.3));
+            const count = isArch ? 16 : (kind === 'juggernaut' ? 14 : (kind === 'phantom' ? 12 : 10));
+            const baseAng = aim + (e.patternIdx % 2 === 0 ? 0 : Math.PI / count);
+            const spd = isArch ? 240 : (kind === 'phantom' ? 230 : 195);
+            for (let k = 0; k < count; k++) {
+              const a = baseAng + (Math.PI * 2 * k) / count;
+              run.enemyBullets.push({
+                x: e.x + Math.cos(a) * (e.r * 0.8),
+                y: e.y + Math.sin(a) * (e.r * 0.8),
+                vx: Math.cos(a) * spd,
+                vy: Math.sin(a) * spd,
+                r: isArch ? 6.5 : 5.5,
+                dmg: e.dmg * 0.75,
+                life: 4.5,
+                color: e.color
+              });
+            }
           }
         }
       }
@@ -3035,11 +3147,20 @@
         ctx.lineWidth = 2.5;
         drawPolygon(e.x, e.y, e.r * 0.62, 4, -run.time * 1.5);
         ctx.stroke();
+      } else if (e.isMajor) {
+        const sides = e.bossKind === 'juggernaut' ? 8 : (e.bossKind === 'seraph' ? 4 : (e.bossKind === 'phantom' ? 5 : 7));
+        drawPolygon(e.x, e.y, e.r, sides, run.time * 1.1);
+        ctx.fill();
+        ctx.stroke();
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        drawPolygon(e.x, e.y, e.r * 0.55, sides, -run.time * 1.8);
+        ctx.stroke();
       } else if (e.isBoss) {
         drawPolygon(e.x, e.y, e.r, 6, run.time * 1.1);
       }
 
-      if (!e.isArchitect) {
+      if (!e.isArchitect && !e.isMajor) {
         ctx.fill();
         ctx.stroke();
       }
@@ -3638,6 +3759,8 @@
     if (run) {
       if (run.activeBoss) {
         if (run.activeBoss.isArchitect) run.activeBoss.bossName = t.bossArchitect;
+        else if (run.activeBoss.isMajor) run.activeBoss.bossName = t.bossMajor[run.activeBoss.bossKind];
+        else if (run.activeBoss.wardenMk) run.activeBoss.bossName = t.bossWarden(run.activeBoss.wardenMk);
       }
       renderHUD();
       if (gameState === 'levelup') renderLevelUpCards();

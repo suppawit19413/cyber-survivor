@@ -29,7 +29,7 @@ Built as a **100% self-contained single-file HTML5 game** (`index.html`) — zer
   - **PC (Mouse / Trackball):** Left-click and drag anywhere for comfortable one-handed play.
   - **PC (Keyboard):** `W/A/S/D` or `Arrow Keys` to move, `Esc`/`P` to pause, `1`/`2`/`3` to pick upgrades, `Space`/`Enter` to confirm menus.
 - **⚔️ 4 Weapons + Evolutions & 6 Passive Modules:** Max 4 weapon slots and 4 passive slots. Upgrade weapons to Lv. 5 and pair with their synergy passive to unlock devastating Evolutions!
-- **👾 10-Minute Wave Director + Endless Overdrive:** Progressive swarm archetypes (*Swarmer*, *Charger*, *Goliath*, *Splitter*), Elite Bosses every 60 seconds with dodgable radial bullet patterns, and the 10:00 final boss **THE ARCHITECT**.
+- **👾 30-Minute Survival Protocol (18 Bosses) + Endless Overdrive:** Progressive swarm archetypes (*Swarmer*, *Charger*, *Goliath*, *Splitter*), **12 Elite Wardens** (every 2 minutes) plus **6 Unique Chapter Bosses** every 5 minutes (*Phantom Interceptor*, *Void Juggernaut*, *Solar Overlord*, *Cryo Seraph*, *Omega Hydra*, and the 30:00 final boss **THE ARCHITECT**).
 - **🔊 Procedural Web Audio Engine:** Real-time synthesized laser shots, throttled hit thuds, combo-escalating XP chimes, level-up arpeggios, and boss alerts with persistent mute toggle.
 - **💾 Persistent Meta-Progression:** Earn **Credits** during runs to buy permanent stat upgrades (*Weapon Amp*, *Hull Integrity*, *Ion Thrusters*, *Data Miner*) saved to `localStorage`.
 - **⚡ Performance Engineering:** HiDPI/Retina canvas scaling (`dpr <= 2`), 2D Spatial Hash Grid (`100px` cells), budgeted particles (`300`) & damage numbers (`60`), and automatic off-screen XP gem merging (`>120`).
@@ -68,7 +68,7 @@ cd cyber-survivor
   - **คอมพิวเตอร์ (เมาส์ / แทร็กบอล):** กดคลิกซ้ายค้างแล้วลากเพื่อบังคับทิศทางด้วยมือเดียว
   - **คอมพิวเตอร์ (คีย์บอร์ด):** ใช้ `W/A/S/D` หรือปุ่มลูกศรเดิน, `Esc`/`P` หยุดเกม, `1`/`2`/`3` เลือกการ์ดอัปเกรด, `Space`/`Enter` ยืนยันเมนู
 - **⚔️ อาวุธ 4 ชนิดพร้อมร่างวิวัฒนาการ + โมดูลเสริม 6 ชนิด:** อัปเกรดอาวุธถึงเลเวล 5 และมีพาสซีฟคู่กันเพื่อปลดล็อกร่าง **EVOLUTION** สุดทรงพลัง
-- **👾 ระบบเวฟ 10 นาที + โหมด Endless Overdrive:** ศัตรูหลากหลายรูปแบบ (*Swarmer*, *Charger*, *Goliath*, *Splitter*), บอสประจำนาทีพร้อมแพตเทิร์นกระสุนที่หลบได้ และบอสใหญ่ **THE ARCHITECT** ในนาทีที่ 10:00 (เมื่อชนะสามารถเล่นต่อในโหมด Endless ได้!)
+- **👾 โหมดเอาชีวิตรอด 30 นาที (บอส 18 ตัว) + Endless Overdrive:** ศัตรูหลากหลายรูปแบบ (*Swarmer*, *Charger*, *Goliath*, *Splitter*), **บอสผู้คุม 12 ตัว** (เกิดทุก 2 นาที) และ **บอสประจำบทพิเศษ 6 ตัว** ทุก 5 นาที (*จอมสังหารแฟนทอม*, *ยักษ์เกราะสุญญากาศ*, *จอมราชันสุริยะ*, *เทวทูตเยือกแข็ง*, *โอเมก้าไฮดรา* และบอสใหญ่นาทีที่ 30:00 **THE ARCHITECT**) พร้อมโหมด Endless หลังจบเกม!
 - **🔊 ระบบเสียง Web Audio สังเคราะห์สด:** เสียงยิง เสียงปะทะ เสียงเก็บเพชร XP ไล่คีย์ตามคอมโบ เสียงเลเวลอัป และเสียงเตือนบอส พร้อมปุ่มปิด/เปิดเสียง
 - **💾 ระบบอัปเกรดถาวร (Meta-Progression):** สะสม **เครดิต** จากแต่ละรอบเพื่อนำไปอัปเกรดค่าพลังถาวรในร้านค้า บันทึกข้อมูลผ่าน `localStorage`
 - **⚡ ปรับแต่งประสิทธิภาพระดับเกมเอ็นจิน:** รองรับจอ Retina/HiDPI, ใช้ Spatial Hash Grid ลดภาระการคำนวณชนของศัตรูหลายร้อยตัว, จำกัดพาร์ติเคิล/ตัวเลขดาเมจ และรวมเพชร XP นอกจออัตโนมัติ
