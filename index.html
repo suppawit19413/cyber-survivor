@@ -32,7 +32,7 @@
     height: 100%;
     background: var(--bg-outer);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: "Noto Sans Thai", "Sarabun", "Leelawadee UI", "Tahoma", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     overflow: hidden;
     touch-action: none;
     user-select: none;
@@ -692,6 +692,31 @@
     flex-direction: column;
     gap: 8px;
   }
+
+  .lang-btn {
+    height: 30px;
+    padding: 0 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 243, 255, 0.38);
+    background: rgba(8, 15, 30, 0.88);
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .lang-btn:hover { background: rgba(0, 243, 255, 0.16); }
+  .lang-btn:active { transform: scale(0.93); }
+
+  .start-topbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: -8px;
+  }
 </style>
 </head>
 <body>
@@ -716,6 +741,7 @@
       </div>
       <div class="stat-pill timer-pill" id="hud-timer">00:00</div>
       <div class="hud-controls">
+        <button class="lang-btn" id="btn-lang-hud" aria-label="Switch Language" title="EN / ไทย">ไทย</button>
         <button class="icon-btn" id="btn-mute" aria-label="Toggle Audio" title="Mute / Unmute"></button>
         <button class="icon-btn" id="btn-pause" aria-label="Pause Game" title="Pause (Esc / P)">
           <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
@@ -740,37 +766,40 @@
   <!-- START SCREEN -->
   <div id="start-screen" class="overlay visible">
     <div class="panel">
+      <div class="start-topbar">
+        <button class="lang-btn" id="btn-lang-start" aria-label="Switch Language">EN / ไทย</button>
+      </div>
       <div class="title-block">
-        <div class="title-sub">Vertical Bullet Heaven</div>
+        <div class="title-sub" data-i18n="titleSub">Vertical Bullet Heaven</div>
         <div class="title-main">NEON PROTOCOL</div>
       </div>
 
       <div class="meta-bar">
         <div class="meta-box">
-          <div class="meta-label">Credits</div>
+          <div class="meta-label" data-i18n="credits">Credits</div>
           <div class="meta-val gold" id="meta-credits">0</div>
         </div>
         <div class="meta-box">
-          <div class="meta-label">Best Time</div>
+          <div class="meta-label" data-i18n="bestTime">Best Time</div>
           <div class="meta-val cyan" id="meta-best">00:00</div>
         </div>
         <div class="meta-box">
-          <div class="meta-label">Total Kills</div>
+          <div class="meta-label" data-i18n="totalKills">Total Kills</div>
           <div class="meta-val" id="meta-kills">0</div>
         </div>
       </div>
 
-      <div class="section-label"><span>Select Starter Weapon</span></div>
+      <div class="section-label"><span data-i18n="selectStarter">Select Starter Weapon</span></div>
       <div class="starter-grid" id="starter-grid"></div>
 
       <div class="section-label">
-        <span>Cybernetic Upgrades</span>
-        <button class="btn-danger-link" id="btn-reset-save">Reset Save</button>
+        <span data-i18n="shopTitle">Cybernetic Upgrades</span>
+        <button class="btn-danger-link" id="btn-reset-save" data-i18n="resetSave">Reset Save</button>
       </div>
       <div class="shop-grid" id="shop-grid"></div>
 
-      <button class="btn-primary" id="btn-start">START RUN</button>
-      <div class="controls-hint">
+      <button class="btn-primary" id="btn-start" data-i18n="startRun">START RUN</button>
+      <div class="controls-hint" id="controls-hint">
         Mobile: Drag anywhere &bull; PC: WASD / Arrows or Mouse Drag<br>
         Survive 10:00 &amp; Defeat THE ARCHITECT
       </div>
@@ -781,7 +810,7 @@
   <div id="levelup-modal" class="overlay">
     <div class="panel">
       <div class="modal-title" id="levelup-title">LEVEL UP!</div>
-      <div class="modal-sub">Choose a module upgrade (Keys 1 / 2 / 3)</div>
+      <div class="modal-sub" data-i18n="levelupSub">Choose a module upgrade (Keys 1 / 2 / 3)</div>
       <div class="cards-list" id="levelup-cards"></div>
     </div>
   </div>
@@ -789,12 +818,12 @@
   <!-- PAUSE MODAL -->
   <div id="pause-modal" class="overlay">
     <div class="panel">
-      <div class="modal-title">SYSTEM PAUSED</div>
-      <div class="section-label"><span>Current Build Stats</span></div>
+      <div class="modal-title" data-i18n="pauseTitle">SYSTEM PAUSED</div>
+      <div class="section-label"><span data-i18n="buildStats">Current Build Stats</span></div>
       <div class="stats-grid" id="pause-stats"></div>
       <div class="btn-stack" style="margin-top:4px;">
-        <button class="btn-primary" id="btn-resume">RESUME</button>
-        <button class="btn-secondary" id="btn-quit">QUIT RUN</button>
+        <button class="btn-primary" id="btn-resume" data-i18n="resume">RESUME</button>
+        <button class="btn-secondary" id="btn-quit" data-i18n="quitRun">QUIT RUN</button>
       </div>
     </div>
   </div>
@@ -806,24 +835,24 @@
       <div class="modal-sub" id="end-sub">Run Summary</div>
       <div class="meta-bar">
         <div class="meta-box">
-          <div class="meta-label">Time</div>
+          <div class="meta-label" data-i18n="time">Time</div>
           <div class="meta-val cyan" id="end-time">00:00</div>
         </div>
         <div class="meta-box">
-          <div class="meta-label">Kills</div>
+          <div class="meta-label" data-i18n="kills">Kills</div>
           <div class="meta-val" id="end-kills">0</div>
         </div>
         <div class="meta-box">
-          <div class="meta-label">Credits</div>
+          <div class="meta-label" data-i18n="credits">Credits</div>
           <div class="meta-val gold" id="end-credits">+0</div>
         </div>
       </div>
-      <div class="section-label"><span>Weapon Damage Breakdown</span></div>
+      <div class="section-label"><span data-i18n="dmgBreakdown">Weapon Damage Breakdown</span></div>
       <div class="dmg-chart" id="end-dmg-chart"></div>
       <div class="btn-stack" style="margin-top:4px;">
-        <button class="btn-primary btn-gold" id="btn-endless" style="display:none;">ENDLESS OVERDRIVE</button>
-        <button class="btn-primary" id="btn-replay">PLAY AGAIN</button>
-        <button class="btn-secondary" id="btn-menu">TITLE &amp; SHOP</button>
+        <button class="btn-primary btn-gold" id="btn-endless" style="display:none;" data-i18n="endlessBtn">ENDLESS OVERDRIVE</button>
+        <button class="btn-primary" id="btn-replay" data-i18n="playAgain">PLAY AGAIN</button>
+        <button class="btn-secondary" id="btn-menu" data-i18n="titleShop">TITLE &amp; SHOP</button>
       </div>
     </div>
   </div>
@@ -946,6 +975,270 @@
   ];
 
   /* =========================================================================
+     BILINGUAL I18N (ENGLISH + THAI)
+     ========================================================================= */
+  const I18N = {
+    en: {
+      langLabel: 'ไทย',
+      langLabelFull: 'EN / ไทย',
+      titleSub: 'Vertical Bullet Heaven',
+      credits: 'Credits',
+      bestTime: 'Best Time',
+      totalKills: 'Total Kills',
+      selectStarter: 'Select Starter Weapon',
+      shopTitle: 'Cybernetic Upgrades',
+      resetSave: 'Reset Save',
+      startRun: 'START RUN',
+      controlsHint: 'Mobile: Drag anywhere &bull; PC: WASD / Arrows or Mouse Drag<br>Survive 10:00 &amp; Defeat THE ARCHITECT',
+      levelupSub: 'Choose a module upgrade (Keys 1 / 2 / 3)',
+      pauseTitle: 'SYSTEM PAUSED',
+      buildStats: 'Current Build Stats',
+      resume: 'RESUME',
+      quitRun: 'QUIT RUN',
+      time: 'Time',
+      kills: 'Kills',
+      dmgBreakdown: 'Weapon Damage Breakdown',
+      endlessBtn: 'ENDLESS OVERDRIVE',
+      playAgain: 'PLAY AGAIN',
+      titleShop: 'TITLE & SHOP',
+      maxed: 'MAXED',
+      tagNew: 'NEW',
+      tagEvo: 'EVOLUTION',
+      tagMaxed: 'MAXED',
+      lvPrefix: 'LV',
+      bossChestTitle: 'BOSS CHEST CACHE!',
+      levelUpTitle: lv => `LEVEL ${lv} UPGRADE`,
+      evolvedToast: name => `EVOLVED: ${name}!`,
+      startToast: 'SURVIVE 10:00 — DEFEAT THE ARCHITECT',
+      magnetToast: 'MAGNET PULSE: ALL XP COLLECTED!',
+      endlessToast: 'ENDLESS OVERDRIVE ENGAGED!',
+      bossWarning: name => `WARNING: ${name}`,
+      architectWarning: 'FINAL BOSS: THE ARCHITECT',
+      bossWarden: m => `ELITE WARDEN MK-${m}`,
+      bossArchitect: 'THE ARCHITECT',
+      resetConfirm: 'Reset all saved credits, records, and permanent upgrades?',
+      victoryTitle: 'VICTORY // ARCHITECT PURGED',
+      gameoverTitle: 'SYSTEM OFFLINE',
+      victorySub: 'You conquered the 10-minute protocol!',
+      endlessOverSub: 'Endless Overdrive Terminated',
+      gameoverSub: 'Swarm overwhelmed your core',
+      bonusName: 'Nano-Repair & Credits',
+      bonusDesc: 'Restore 35% Max HP and gain +30 Bonus Credits.',
+      stats: {
+        hp: 'HP',
+        regen: 'HP Regen',
+        speed: 'Move Speed',
+        dmg: 'Damage Mult',
+        cd: 'Cooldown',
+        crit: 'Crit Rate / Dmg',
+        pickup: 'Pickup Radius',
+        armor: 'Armor'
+      },
+      weapons: {
+        blaster: {
+          name: 'Pulse Blaster',
+          evoName: 'Hyper-Gatling Railgun',
+          role: 'Auto-Aim Bolts',
+          levels: [
+            'Fires cyan bolts at nearest enemy within 450px.',
+            '2 bolts per volley, +33% damage, faster fire rate.',
+            '3-bolt spread, +1 Pierce, higher damage.',
+            '4-bolt spread, faster cooldown & stronger bolts.',
+            '5-bolt fan, +1 Pierce (2 total), max base power.'
+          ],
+          evoDesc: 'EVOLVE: Ultra-fast piercing rail beams with explosive impact sparks!'
+        },
+        blades: {
+          name: 'Orbital Sawblades',
+          evoName: 'Plasma Vortex',
+          role: 'Orbit Defense',
+          levels: [
+            '2 magenta energy blades orbit you with knockback.',
+            '+1 Blade (3), wider orbit & faster rotation.',
+            '+1 Blade (4), +36% damage & wider coverage.',
+            '+1 Blade (5), higher angular speed & damage.',
+            '6 lethal blades spinning at peak velocity.'
+          ],
+          evoDesc: 'EVOLVE: Permanent double-ring of fiery plasma blades that ignite enemies!'
+        },
+        tesla: {
+          name: 'Arc Tesla Coil',
+          evoName: 'Storm Conductor',
+          role: 'Chain Lightning',
+          levels: [
+            'Zaps nearest foe, chaining 2x with 0.4s micro-stun.',
+            'Chains to 3 foes, +33% damage, faster cooldown.',
+            'Chains to 5 foes across wider arc range.',
+            'Chains to 7 foes with heavy stun pressure.',
+            '9-target lightning arcs under 1s cooldown.'
+          ],
+          evoDesc: 'EVOLVE: Strikes 3 primary targets at once with AoE thunderclaps on final bounce!'
+        },
+        nova: {
+          name: 'Nova Shockwave',
+          evoName: 'Supernova Singularity',
+          role: 'AoE Knockback',
+          levels: [
+            'Expanding shockwave ring damages & knocks back foes.',
+            '+25px radius, stronger knockback & shorter cooldown.',
+            'Massive 215px pulse with +37% damage.',
+            'Rapid 2.0s crowd-control waves.',
+            '280px devastating kinetic rings every 1.65s.'
+          ],
+          evoDesc: 'EVOLVE: Pulls enemies inward before detonating a massive double-wave explosion!'
+        }
+      },
+      passives: {
+        overclock: { name: 'Overclock Core', desc: '-8% Weapon Cooldown per level. (Evolves Pulse Blaster)' },
+        thruster:  { name: 'Thruster Array', desc: '+10% Move Speed per level. (Evolves Orbital Sawblades)' },
+        magfield:  { name: 'Mag-Field Emitter', desc: '+25% Pickup Radius & pull speed. (Evolves Arc Tesla)' },
+        plating:   { name: 'Nano-Plating', desc: '+25 Max HP, +0.6 Regen/s, +2 Armor. (Evolves Nova)' },
+        targeting: { name: 'Targeting Matrix', desc: '+6% Crit Chance & +25% Crit Damage per level.' },
+        capacitor: { name: 'High-Energy Cap', desc: '+12% Global Weapon Damage per level.' }
+      },
+      shop: {
+        permDamage: { name: 'Weapon Amp', desc: '+8% Base Damage' },
+        permHP:     { name: 'Hull Integrity', desc: '+15 Base Max HP' },
+        permSpeed:  { name: 'Ion Thrusters', desc: '+5% Move Speed' },
+        permGreed:  { name: 'Data Miner', desc: '+15% Credits & XP' }
+      }
+    },
+    th: {
+      langLabel: 'EN',
+      langLabelFull: 'ไทย / EN',
+      titleSub: 'เกมเอาชีวิตรอดแนวตั้งไซเบอร์',
+      credits: 'เครดิต',
+      bestTime: 'สถิติดีสุด',
+      totalKills: 'สังหารรวม',
+      selectStarter: 'เลือกอาวุธเริ่มต้น',
+      shopTitle: 'อัปเกรดถาวรไซเบอร์เนติกส์',
+      resetSave: 'ล้างเซฟ',
+      startRun: 'เริ่มภารกิจ',
+      controlsHint: 'มือถือ: ลากนิ้วตรงไหนก็ได้ &bull; คอม: WASD / ลูกศร หรือคลิกลากเมาส์<br>เอาชีวิตรอดครบ 10:00 และโค่น THE ARCHITECT',
+      levelupSub: 'เลือกอัปเกรดโมดูล (กดปุ่ม 1 / 2 / 3)',
+      pauseTitle: 'หยุดเกมชั่วคราว',
+      buildStats: 'ค่าสถานะปัจจุบัน',
+      resume: 'เล่นต่อ',
+      quitRun: 'ออกจากการเล่น',
+      time: 'เวลา',
+      kills: 'สังหาร',
+      dmgBreakdown: 'สรุปดาเมจแยกตามอาวุธ',
+      endlessBtn: 'โหมดไร้ขีดจำกัด (ENDLESS)',
+      playAgain: 'เล่นอีกครั้ง',
+      titleShop: 'หน้าหลัก & ร้านค้า',
+      maxed: 'เต็มแล้ว',
+      tagNew: 'ใหม่',
+      tagEvo: 'วิวัฒนาการ',
+      tagMaxed: 'เต็มแล้ว',
+      lvPrefix: 'LV',
+      bossChestTitle: 'หีบสมบัติบอส!',
+      levelUpTitle: lv => `เลเวลอัป LV ${lv}!`,
+      evolvedToast: name => `วิวัฒนาการสำเร็จ: ${name}!`,
+      startToast: 'เอาชีวิตรอด 10:00 — โค่น THE ARCHITECT',
+      magnetToast: 'คลื่นแม่เหล็ก: ดูดเพชร XP ทั้งหมด!',
+      endlessToast: 'เข้าสู่โหมด ENDLESS OVERDRIVE!',
+      bossWarning: name => `คำเตือน: ${name}`,
+      architectWarning: 'บอสสุดท้าย: THE ARCHITECT',
+      bossWarden: m => `บอสผู้คุม MK-${m}`,
+      bossArchitect: 'THE ARCHITECT (บอสใหญ่)',
+      resetConfirm: 'ต้องการล้างเครดิต สถิติ และอัปเกรดถาวรทั้งหมดใช่หรือไม่?',
+      victoryTitle: 'ชัยชนะ // กำจัด ARCHITECT สำเร็จ',
+      gameoverTitle: 'ระบบถูกทำลาย',
+      victorySub: 'คุณพิชิตภารกิจเอาชีวิตรอด 10 นาทีสำเร็จ!',
+      endlessOverSub: 'สิ้นสุดโหมด Endless Overdrive',
+      gameoverSub: 'ฝูงศัตรูทำลายแกนพลังงานของคุณแล้ว',
+      bonusName: 'ซ่อมแกนพลังงาน & เครดิต',
+      bonusDesc: 'ฟื้นฟู HP 35% และรับโบนัส +30 เครดิต',
+      stats: {
+        hp: 'พลังชีวิต',
+        regen: 'ฟื้นฟู HP',
+        speed: 'ความเร็วเคลื่อนที่',
+        dmg: 'ตัวคูณดาเมจ',
+        cd: 'คูลดาวน์',
+        crit: 'คริ / ดาเมจคริ',
+        pickup: 'ระยะดูดไอเทม',
+        armor: 'เกราะป้องกัน'
+      },
+      weapons: {
+        blaster: {
+          name: 'ปืนพัลส์บลาสเตอร์',
+          evoName: 'เรลกันแก็ตลิ่งไฮเปอร์',
+          role: 'ยิงเล็งอัตโนมัติ',
+          levels: [
+            'ยิงกระสุนพลังงานสีฟ้าใส่ศัตรูใกล้สุดในระยะ 450px',
+            'ยิงครั้งละ 2 นัด, ดาเมจ +33% และยิงเร็วขึ้น',
+            'ยิงกระจาย 3 นัด, เจาะทะลุ +1 ตัว, ดาเมจสูงขึ้น',
+            'ยิงกระจาย 4 นัด, คูลดาวน์ไวขึ้นและแรงขึ้น',
+            'ยิงพัด 5 นัด, เจาะทะลุ 2 ตัว, พลังพื้นฐานสูงสุด'
+          ],
+          evoDesc: 'วิวัฒนาการ: ลำแสงเรลกันความเร็วสูงเจาะทะลุพร้อมระเบิดประกายไฟ!'
+        },
+        blades: {
+          name: 'ใบเลื่อยโคจรรอบตัว',
+          evoName: 'พลาสมาวอร์เท็กซ์',
+          role: 'ป้องกันรอบตัว',
+          levels: [
+            'ใบเลื่อยพลังงาน 2 ใบหมุนรอบตัวพร้อมผลักศัตรู',
+            'เพิ่มใบเลื่อย (3 ใบ), วงโคจรกว้างและหมุนเร็วขึ้น',
+            'เพิ่มใบเลื่อย (4 ใบ), ดาเมจ +36% ครอบคลุมกว้างขึ้น',
+            'เพิ่มใบเลื่อย (5 ใบ), ความเร็วรอบและดาเมจสูงขึ้น',
+            'ใบเลื่อยสังหาร 6 ใบหมุนด้วยความเร็วสูงสุด'
+          ],
+          evoDesc: 'วิวัฒนาการ: ใบเลื่อยพลาสมาไฟ 2 ชั้นถาวรที่เผาไหม้ศัตรูต่อเนื่อง!'
+        },
+        tesla: {
+          name: 'คอยล์สายฟ้าเทสลา',
+          evoName: 'สายฟ้าพิโรธ',
+          role: 'ชิ่งสายฟ้า',
+          levels: [
+            'ช็อตศัตรูใกล้สุดและชิ่ง 2 เป้าหมาย พร้อมสโลว์ 0.4 วิ',
+            'ชิ่ง 3 เป้าหมาย, ดาเมจ +33%, คูลดาวน์ไวขึ้น',
+            'ชิ่ง 5 เป้าหมายในระยะที่กว้างขึ้น',
+            'ชิ่ง 7 เป้าหมาย ควบคุมฝูงศัตรูได้หนักหน่วง',
+            'สายฟ้าชิ่ง 9 เป้าหมาย คูลดาวน์ต่ำกว่า 1 วินาที'
+          ],
+          evoDesc: 'วิวัฒนาการ: ฟาด 3 เป้าหมายหลักพร้อมกัน พร้อมระเบิดสายฟ้า AoE ที่จุดสุดท้าย!'
+        },
+        nova: {
+          name: 'คลื่นกระแทกโนวา',
+          evoName: 'หลุมดำซูเปอร์โนวา',
+          role: 'ระเบิดผลักรอบตัว',
+          levels: [
+            'ปล่อยคลื่นวงแหวนสร้างดาเมจและผลักศัตรูรอบตัว',
+            'รัศมี +25px, แรงผลักมากขึ้นและคูลดาวน์สั้นลง',
+            'คลื่นยักษ์ 215px พร้อมดาเมจเพิ่มขึ้น +37%',
+            'ปล่อยคลื่นคุมฝูงต่อเนื่องทุก 2.0 วินาที',
+            'วงแหวนพลังงาน 280px รุนแรงทุก 1.65 วินาที'
+          ],
+          evoDesc: 'วิวัฒนาการ: ดูดศัตรูเข้าศูนย์กลางก่อนระเบิดคลื่นคู่สุดมหาศาล!'
+        }
+      },
+      passives: {
+        overclock: { name: 'แกนโอเวอร์คล็อก', desc: 'ลดคูลดาวน์อาวุธ -8% ต่อเลเวล (วิวัฒนาการปืนพัลส์)' },
+        thruster:  { name: 'ชุดไอพ่นขับดัน', desc: 'เพิ่มความเร็วเคลื่อนที่ +10% ต่อเลเวล (วิวัฒนาการใบเลื่อย)' },
+        magfield:  { name: 'ตัวปล่อยสนามแม่เหล็ก', desc: 'เพิ่มระยะและสปีดดูดไอเทม +25% (วิวัฒนาการเทสลา)' },
+        plating:   { name: 'เกราะนาโนเพลต', desc: '+25 HP สูงสุด, +0.6 ฟื้นฟู/วิ, +2 เกราะ (วิวัฒนาการโนวา)' },
+        targeting: { name: 'เมทริกซ์เล็งเป้า', desc: 'เพิ่มโอกาสคริ +6% และดาเมจคริ +25% ต่อเลเวล' },
+        capacitor: { name: 'ตัวเก็บประจุพลังงาน', desc: 'เพิ่มดาเมจอาวุธทั้งหมด +12% ต่อเลเวล' }
+      },
+      shop: {
+        permDamage: { name: 'ขยายพลังอาวุธ', desc: 'ดาเมจพื้นฐาน +8%' },
+        permHP:     { name: 'เสริมโครงสร้างยาน', desc: 'HP สูงสุดพื้นฐาน +15' },
+        permSpeed:  { name: 'ไอพ่นไอออน', desc: 'ความเร็วเคลื่อนที่ +5%' },
+        permGreed:  { name: 'เครื่องขุดข้อมูล', desc: 'เครดิต & XP +15%' }
+      }
+    }
+  };
+
+  function detectDefaultLang() {
+    try {
+      return (navigator.language || '').toLowerCase().startsWith('th') ? 'th' : 'en';
+    } catch {
+      return 'en';
+    }
+  }
+
+  /* =========================================================================
      PERSISTENT SAVE MANAGER
      ========================================================================= */
   const defaultSave = () => ({
@@ -953,6 +1246,7 @@
     bestTime: 0,
     totalKills: 0,
     muted: false,
+    lang: detectDefaultLang(),
     permDamage: 0,
     permHP: 0,
     permSpeed: 0,
@@ -977,6 +1271,8 @@
   }
 
   let saveData = loadSave();
+  let lang = saveData.lang === 'th' ? 'th' : 'en';
+  const T = () => I18N[lang];
 
   /* =========================================================================
      PROCEDURAL WEB AUDIO ENGINE
@@ -1726,7 +2022,7 @@
       e.kbResist = 0.96;
       e.xpVal = 80;
       e.color = '#ff1e56';
-      e.bossName = `ELITE WARDEN MK-${minute}`;
+      e.bossName = T().bossWarden(minute);
       e.shootTimer = 1.8;
     } else if (type === 'architect') {
       e.isBoss = true;
@@ -1738,7 +2034,7 @@
       e.kbResist = 1.0;
       e.xpVal = 250;
       e.color = '#ffd000';
-      e.bossName = 'THE ARCHITECT';
+      e.bossName = T().bossArchitect;
       e.shootTimer = 1.4;
     }
 
@@ -1747,7 +2043,7 @@
     if (e.isBoss) {
       run.activeBoss = e;
       sound.playBossAlert();
-      showToast(e.isArchitect ? 'FINAL BOSS: THE ARCHITECT' : `WARNING: ${e.bossName}`);
+      showToast(e.isArchitect ? T().architectWarning : T().bossWarning(e.bossName));
     }
     return e;
   }
@@ -2485,7 +2781,7 @@
         if (pk.type === 'magnet') {
           for (let j = 0; j < run.gems.length; j++) run.gems[j].magnet = true;
           run.magnetFlash = 0.4;
-          showToast('MAGNET PULSE: ALL XP COLLECTED!');
+          showToast(T().magnetToast);
           sound.playLevelUp();
         } else if (pk.type === 'chest') {
           sound.playLevelUp();
@@ -2982,6 +3278,7 @@
      LEVEL-UP & EVOLUTION SYSTEM
      ========================================================================= */
   function buildUpgradePool() {
+    const t = T();
     const pool = [];
     const weaponKeys = Object.keys(run.weapons);
     const passiveKeys = Object.keys(run.passives);
@@ -2990,14 +3287,15 @@
     for (const wid of weaponKeys) {
       const w = run.weapons[wid];
       const def = WEAPONS[wid];
+      const tw = t.weapons[wid];
       if (!w.evolved && w.level >= 5 && (run.passives[def.evoPassive] || 0) >= 1) {
         pool.push({
           kind: 'evolution',
           id: wid,
-          name: def.evoName,
-          tag: 'EVOLUTION',
+          name: tw.evoName,
+          tag: t.tagEvo,
           tagClass: 'tag-evo',
-          desc: def.evoDesc,
+          desc: tw.evoDesc,
           icon: ICONS[wid],
           weight: 10
         });
@@ -3007,16 +3305,18 @@
     // 2. Existing Weapons (< Lv 5) & New Weapons (if slots < 4)
     for (const def of Object.values(WEAPONS)) {
       const owned = run.weapons[def.id];
+      const tw = t.weapons[def.id];
       if (owned) {
         if (owned.level < 5) {
           const nextLv = owned.level + 1;
           pool.push({
             kind: 'weapon',
             id: def.id,
-            name: def.name,
-            tag: `LV ${nextLv}`,
+            nextLv,
+            name: tw.name,
+            tag: `${t.lvPrefix} ${nextLv}`,
             tagClass: 'tag-lv',
-            desc: def.levels[nextLv - 1].desc,
+            desc: tw.levels[nextLv - 1],
             icon: ICONS[def.id],
             weight: 3
           });
@@ -3025,10 +3325,11 @@
         pool.push({
           kind: 'weapon',
           id: def.id,
-          name: def.name,
-          tag: 'NEW',
+          nextLv: 1,
+          name: tw.name,
+          tag: t.tagNew,
           tagClass: 'tag-new',
-          desc: def.levels[0].desc,
+          desc: tw.levels[0],
           icon: ICONS[def.id],
           weight: 2.5
         });
@@ -3038,15 +3339,17 @@
     // 3. Passives
     for (const def of Object.values(PASSIVES)) {
       const lv = run.passives[def.id] || 0;
+      const tp = t.passives[def.id];
       if (lv > 0) {
         if (lv < def.max) {
           pool.push({
             kind: 'passive',
             id: def.id,
-            name: def.name,
-            tag: `LV ${lv + 1}`,
+            nextLv: lv + 1,
+            name: tp.name,
+            tag: `${t.lvPrefix} ${lv + 1}`,
             tagClass: 'tag-lv',
-            desc: def.desc,
+            desc: tp.desc,
             icon: ICONS[def.id],
             weight: 2.5
           });
@@ -3055,10 +3358,11 @@
         pool.push({
           kind: 'passive',
           id: def.id,
-          name: def.name,
-          tag: 'NEW',
+          nextLv: 1,
+          name: tp.name,
+          tag: t.tagNew,
           tagClass: 'tag-new',
-          desc: def.desc,
+          desc: tp.desc,
           icon: ICONS[def.id],
           weight: 2.2
         });
@@ -3092,34 +3396,65 @@
       chosen.push({
         kind: 'bonus',
         id: 'heal',
-        name: 'Nano-Repair & Credits',
-        tag: 'MAXED',
+        name: t.bonusName,
+        tag: t.tagMaxed,
         tagClass: 'tag-lv',
-        desc: 'Restore 35% Max HP and gain +30 Bonus Credits.',
+        desc: t.bonusDesc,
         icon: ICONS.heal
       });
     }
     return chosen;
   }
 
+  let lastLevelUpFromChest = false;
+  let lastEndWasVictory = false;
+
+  function renderLevelUpCards() {
+    const t = T();
+    levelupTitle.textContent = lastLevelUpFromChest ? t.bossChestTitle : t.levelUpTitle(run.level);
+    levelupCards.innerHTML = currentLevelChoices.map((c, idx) => {
+      let name = c.name;
+      let tag = c.tag;
+      let desc = c.desc;
+      if (c.kind === 'evolution') {
+        name = t.weapons[c.id].evoName;
+        tag = t.tagEvo;
+        desc = t.weapons[c.id].evoDesc;
+      } else if (c.kind === 'weapon') {
+        name = t.weapons[c.id].name;
+        tag = c.nextLv === 1 ? t.tagNew : `${t.lvPrefix} ${c.nextLv}`;
+        desc = t.weapons[c.id].levels[c.nextLv - 1];
+      } else if (c.kind === 'passive') {
+        name = t.passives[c.id].name;
+        tag = c.nextLv === 1 ? t.tagNew : `${t.lvPrefix} ${c.nextLv}`;
+        desc = t.passives[c.id].desc;
+      } else {
+        name = t.bonusName;
+        tag = t.tagMaxed;
+        desc = t.bonusDesc;
+      }
+      return `
+        <button class="upgrade-card ${c.kind === 'evolution' ? 'evolution' : ''}" data-idx="${idx}">
+          <div class="card-icon">${c.icon}</div>
+          <div class="card-body">
+            <div class="card-top">
+              <span class="card-name">${name}</span>
+              <span class="tag ${c.tagClass}">${tag}</span>
+            </div>
+            <div class="card-desc">${desc}</div>
+          </div>
+          <span class="card-key">${idx + 1}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
   function openLevelUpModal(fromChest) {
     gameState = 'levelup';
+    lastLevelUpFromChest = !!fromChest;
     input.reset();
     currentLevelChoices = buildUpgradePool();
-    levelupTitle.textContent = fromChest ? 'BOSS CHEST CACHE!' : `LEVEL ${run.level} UPGRADE`;
-    levelupCards.innerHTML = currentLevelChoices.map((c, idx) => `
-      <button class="upgrade-card ${c.kind === 'evolution' ? 'evolution' : ''}" data-idx="${idx}">
-        <div class="card-icon">${c.icon}</div>
-        <div class="card-body">
-          <div class="card-top">
-            <span class="card-name">${c.name}</span>
-            <span class="tag ${c.tagClass}">${c.tag}</span>
-          </div>
-          <div class="card-desc">${c.desc}</div>
-        </div>
-        <span class="card-key">${idx + 1}</span>
-      </button>
-    `).join('');
+    renderLevelUpCards();
     levelupModal.classList.add('visible');
   }
 
@@ -3130,7 +3465,7 @@
 
     if (choice.kind === 'evolution') {
       run.weapons[choice.id].evolved = true;
-      showToast(`EVOLVED: ${choice.name}!`);
+      showToast(T().evolvedToast(T().weapons[choice.id].evoName));
     } else if (choice.kind === 'weapon') {
       addWeapon(run, choice.id);
     } else if (choice.kind === 'passive') {
@@ -3156,18 +3491,19 @@
      START SCREEN, SHOP, PAUSE & END SCREENS
      ========================================================================= */
   function renderStartScreen() {
+    const t = T();
     document.getElementById('meta-credits').textContent = saveData.credits;
     document.getElementById('meta-best').textContent = formatTime(saveData.bestTime);
     document.getElementById('meta-kills').textContent = saveData.totalKills;
 
     const starters = ['blaster', 'blades', 'tesla'];
     document.getElementById('starter-grid').innerHTML = starters.map(id => {
-      const w = WEAPONS[id];
+      const tw = t.weapons[id];
       return `
         <button class="starter-card ${selectedStarter === id ? 'selected' : ''}" data-starter="${id}">
           ${ICONS[id]}
-          <div class="starter-name">${w.name}</div>
-          <div class="starter-role">${w.role}</div>
+          <div class="starter-name">${tw.name}</div>
+          <div class="starter-role">${tw.role}</div>
         </button>
       `;
     }).join('');
@@ -3178,16 +3514,17 @@
       const cost = u.baseCost + lv * u.stepCost;
       const canBuy = !maxed && saveData.credits >= cost;
       const pips = Array.from({ length: u.max }, (_, k) => `<span class="shop-pip ${k < lv ? 'on' : ''}"></span>`).join('');
+      const ts = t.shop[u.key];
       return `
         <button class="shop-item" data-shop="${u.key}" ${!canBuy ? 'disabled' : ''}>
           <div class="shop-top">
-            <span>${u.name}</span>
+            <span>${ts.name}</span>
             <span style="color:var(--cyan);">Lv ${lv}/${u.max}</span>
           </div>
-          <div class="shop-desc">${u.desc}</div>
+          <div class="shop-desc">${ts.desc}</div>
           <div class="shop-bottom">
             <div class="shop-pips">${pips}</div>
-            <div class="shop-cost">${maxed ? 'MAXED' : `◈ ${cost}`}</div>
+            <div class="shop-cost">${maxed ? t.maxed : `◈ ${cost}`}</div>
           </div>
         </button>
       `;
@@ -3220,14 +3557,99 @@
   });
 
   document.getElementById('btn-reset-save').addEventListener('click', () => {
-    if (confirm('Reset all saved credits, records, and permanent upgrades?')) {
+    if (confirm(T().resetConfirm)) {
+      const currentLang = lang;
       saveData = defaultSave();
+      saveData.lang = currentLang;
       writeSave(saveData);
       sound.muted = false;
       updateMuteIcon();
       renderStartScreen();
     }
   });
+
+  function renderPauseStats() {
+    if (!run) return;
+    const p = run.player;
+    const s = T().stats;
+    pauseStats.innerHTML = [
+      [s.hp, `${Math.ceil(p.hp)} / ${p.maxHP}`],
+      [s.regen, `${p.regen.toFixed(1)}/s`],
+      [s.speed, `${Math.round(p.speed)} px/s`],
+      [s.dmg, `${Math.round(p.dmgMult * 100)}%`],
+      [s.cd, `${Math.round(p.cdMult * 100)}%`],
+      [s.crit, `${Math.round(p.critChance * 100)}% / ${Math.round(p.critMult * 100)}%`],
+      [s.pickup, `${Math.round(p.pickupR)} px`],
+      [s.armor, `${p.armor}`]
+    ].map(([k, v]) => `<div class="stat-row"><span>${k}</span><span>${v}</span></div>`).join('');
+  }
+
+  function renderEndScreenContent(isVictory) {
+    const t = T();
+    endTitle.textContent = isVictory ? t.victoryTitle : t.gameoverTitle;
+    endTitle.style.color = isVictory ? 'var(--gold)' : 'var(--red)';
+    endSub.textContent = isVictory
+      ? t.victorySub
+      : (run.endless ? t.endlessOverSub : t.gameoverSub);
+
+    endTime.textContent = formatTime(run.time);
+    endKills.textContent = run.kills;
+    endCredits.textContent = `+${run.credits}`;
+    btnEndless.style.display = isVictory ? 'block' : 'none';
+
+    const wList = Object.values(run.weapons).sort((a, b) => b.dmgDealt - a.dmgDealt);
+    const totalDmg = Math.max(1, wList.reduce((s, w) => s + w.dmgDealt, 0));
+    endDmgChart.innerHTML = wList.map(w => {
+      const def = WEAPONS[w.id];
+      const tw = t.weapons[w.id];
+      const pct = Math.round((w.dmgDealt / totalDmg) * 100);
+      const label = w.evolved ? `${tw.evoName} ★` : `${tw.name} Lv${w.level}`;
+      return `
+        <div class="dmg-row">
+          <div class="dmg-meta">
+            <span>${label}</span>
+            <span style="color:${def.color};">${w.dmgDealt.toLocaleString()} (${pct}%)</span>
+          </div>
+          <div class="dmg-bar-bg">
+            <div class="dmg-bar-fill" style="width:${pct}%;background:${def.color};"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function applyLanguage() {
+    const t = T();
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.textContent = t[key];
+    });
+    document.getElementById('controls-hint').innerHTML = t.controlsHint;
+    document.getElementById('btn-lang-hud').textContent = t.langLabel;
+    document.getElementById('btn-lang-start').textContent = t.langLabelFull;
+
+    renderStartScreen();
+    if (run) {
+      if (run.activeBoss) {
+        if (run.activeBoss.isArchitect) run.activeBoss.bossName = t.bossArchitect;
+      }
+      renderHUD();
+      if (gameState === 'levelup') renderLevelUpCards();
+      if (gameState === 'paused') renderPauseStats();
+      if (gameState === 'gameover' || gameState === 'victory') renderEndScreenContent(lastEndWasVictory);
+    }
+  }
+
+  function toggleLanguage() {
+    lang = lang === 'en' ? 'th' : 'en';
+    saveData.lang = lang;
+    writeSave(saveData);
+    applyLanguage();
+  }
+
+  document.getElementById('btn-lang-start').addEventListener('click', toggleLanguage);
+  document.getElementById('btn-lang-hud').addEventListener('click', toggleLanguage);
 
   function startNewRun() {
     sound.unlock();
@@ -3240,24 +3662,14 @@
     hudEl.classList.add('visible');
     renderLoadoutSlots();
     renderHUD();
-    showToast('SURVIVE 10:00 — DEFEAT THE ARCHITECT');
+    showToast(T().startToast);
   }
 
   function togglePause() {
     if (gameState === 'playing') {
       gameState = 'paused';
       input.reset();
-      const p = run.player;
-      pauseStats.innerHTML = [
-        ['HP', `${Math.ceil(p.hp)} / ${p.maxHP}`],
-        ['HP Regen', `${p.regen.toFixed(1)}/s`],
-        ['Move Speed', `${Math.round(p.speed)} px/s`],
-        ['Damage Mult', `${Math.round(p.dmgMult * 100)}%`],
-        ['Cooldown', `${Math.round(p.cdMult * 100)}%`],
-        ['Crit Rate / Dmg', `${Math.round(p.critChance * 100)}% / ${Math.round(p.critMult * 100)}%`],
-        ['Pickup Radius', `${Math.round(p.pickupR)} px`],
-        ['Armor', `${p.armor}`]
-      ].map(([k, v]) => `<div class="stat-row"><span>${k}</span><span>${v}</span></div>`).join('');
+      renderPauseStats();
       pauseModal.classList.add('visible');
     } else if (gameState === 'paused') {
       pauseModal.classList.remove('visible');
@@ -3275,42 +3687,12 @@
   }
 
   function triggerEndScreen(isVictory) {
+    lastEndWasVictory = isVictory;
     gameState = isVictory ? 'victory' : 'gameover';
     input.reset();
     hpVignette.classList.remove('active');
     commitRunProgress();
-
-    endTitle.textContent = isVictory ? 'VICTORY // ARCHITECT PURGED' : 'SYSTEM OFFLINE';
-    endTitle.style.color = isVictory ? 'var(--gold)' : 'var(--red)';
-    endSub.textContent = isVictory
-      ? 'You conquered the 10-minute protocol!'
-      : (run.endless ? 'Endless Overdrive Terminated' : 'Swarm overwhelmed your core');
-
-    endTime.textContent = formatTime(run.time);
-    endKills.textContent = run.kills;
-    endCredits.textContent = `+${run.credits}`;
-    btnEndless.style.display = isVictory ? 'block' : 'none';
-
-    // Per-Weapon Damage Breakdown Bar Chart
-    const wList = Object.values(run.weapons).sort((a, b) => b.dmgDealt - a.dmgDealt);
-    const totalDmg = Math.max(1, wList.reduce((s, w) => s + w.dmgDealt, 0));
-    endDmgChart.innerHTML = wList.map(w => {
-      const def = WEAPONS[w.id];
-      const pct = Math.round((w.dmgDealt / totalDmg) * 100);
-      const label = w.evolved ? `${def.evoName} ★` : `${def.name} Lv${w.level}`;
-      return `
-        <div class="dmg-row">
-          <div class="dmg-meta">
-            <span>${label}</span>
-            <span style="color:${def.color};">${w.dmgDealt.toLocaleString()} (${pct}%)</span>
-          </div>
-          <div class="dmg-bar-bg">
-            <div class="dmg-bar-fill" style="width:${pct}%;background:${def.color};"></div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
+    renderEndScreenContent(isVictory);
     endModal.classList.add('visible');
   }
 
@@ -3338,7 +3720,7 @@
     run.credits = 0; // already banked run credits on victory; track new endless credits
     endModal.classList.remove('visible');
     gameState = 'playing';
-    showToast('ENDLESS OVERDRIVE ENGAGED!');
+    showToast(T().endlessToast);
   });
   btnMute.addEventListener('click', () => {
     sound.unlock();
@@ -3377,7 +3759,7 @@
     requestAnimationFrame(frame);
   }
 
-  renderStartScreen();
+  applyLanguage();
   requestAnimationFrame(frame);
 })();
 </script>
